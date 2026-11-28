@@ -46,7 +46,7 @@
         data-mark="none|select|highlight|note"  what happens to the marked passage on the reader
                                      ("note" taps the highlight and opens its note)
         data-mood="joke|wink"        on an "ai" line: the face the assistant makes while saying it
-        data-page="1|3"              which .reader-page the reader shows
+        data-page="6|8"              which .reader-page the reader shows
         data-caption="…"             the line of narration above the devices
         data-wait="2000"             how long to stay on this step, in milliseconds
       When a step moves the focus to the reader, its page or mark changes a moment later,
@@ -73,27 +73,35 @@
       </p>
 
       <div class="demo-stage">
-        <figure class="reader" data-device="reader" data-page="1" data-mark="highlight" aria-label="An e-reader showing Moby-Dick in KOReader">
+        <figure class="reader" data-device="reader" data-page="6" data-mark="highlight" aria-label="An e-reader showing Alice’s Adventures in Wonderland in KOReader">
           <div class="reader-screen">
-            <div class="reader-page" data-p="1" style="--progress: 2%">
-              <h3><small>Chapter 1</small> Loomings</h3>
+            <div class="reader-page" data-p="6" style="--progress: 48%">
+              <div class="reader-head">Alice’s Adventures in Wonderland</div>
               <div class="reader-text" lang="en">
-                <p>Call me Ishmael. Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation. Whenever I find myself growing grim about the mouth; <mark class="passage">whenever it is a damp, drizzly November in my soul</mark>; whenever I find myself involuntarily pausing before coffin warehouses, and bringing up the rear of every funeral I meet; and especially whenever my hypos get such an upper hand of me, that it requires a strong moral principle to prevent me from deliberately stepping into the street, and methodically knocking people’s hats off—then, I account it high time to get to sea as soon as I can. This is my substitute for pistol and ball.</p>
+                <p>“Cheshire Puss,” she began, rather timidly, as she did not at all know whether it would like the name: however, it only grinned a little wider. “Come, it’s pleased so far,” thought Alice, and she went on. “Would you tell me, please, which way I ought to go from here?”</p>
+                <p>“That depends a good deal on where you want to get to,” said the Cat.</p>
+                <p>“I don’t much care where—” said Alice.</p>
+                <p>“<mark class="passage">Then it doesn’t matter which way you go</mark>,” said the Cat.</p>
+                <p>“—so long as I get <em>somewhere</em>,” Alice added as an explanation.</p>
+                <p>“Oh, you’re sure to do that,” said the Cat, “if you only walk long enough.”</p>
+                <p>Alice felt that this could not be denied, so she tried another question. “What sort of people live about here?”</p>
               </div>
-              <div class="reader-status">Loomings &nbsp; 12 / 624 &nbsp; 2%</div>
+              <div class="reader-status">Pig and Pepper &nbsp; 54 / 112 &nbsp; 48%</div>
             </div>
 
-            <div class="reader-page" data-p="3" style="--progress: 5%">
-              <h3><small>Chapter 3</small> The Spouter-Inn</h3>
+            <div class="reader-page" data-p="8" style="--progress: 68%">
+              <div class="reader-head">Alice’s Adventures in Wonderland</div>
               <div class="reader-text" lang="en">
-                <p>Entering that gable-ended Spouter-Inn, you found yourself in a wide, low, straggling entry with old-fashioned wainscots, reminding one of the bulwarks of some condemned old craft. On one side hung a very large oil painting so thoroughly besmoked, and every way defaced, that in the unequal crosslights by which you viewed it, it was only by diligent study and a series of systematic visits to it, and careful inquiry of the neighbors, that you could any way arrive at an understanding of its purpose. Such unaccountable masses of shades and shadows, that at first you almost thought some ambitious young artist, in the time of the New England hags, had endeavored to delineate chaos bewitched.</p>
+                <p>She was looking about for some way of escape, and wondering whether she could get away without being seen, when she noticed a curious appearance in the air: it puzzled her very much at first, but, after watching it a minute or two, she made it out to be a grin, and she said to herself “It’s the Cheshire Cat: now I shall have somebody to talk to.”</p>
+                <p>“How are you getting on?” said the Cat, as soon as there was mouth enough for it to speak with.</p>
+                <p>Alice waited till the eyes appeared, and then nodded. “It’s no use speaking to it,” she thought, “till its ears have come, or at least one of them.” In another minute the whole head appeared, and then Alice put down her flamingo, and began an account of the game, feeling very glad she had someone to listen to her.</p>
               </div>
-              <div class="reader-status">The Spouter-Inn &nbsp; 31 / 624 &nbsp; 5%</div>
+              <div class="reader-status">The Queen’s Croquet-Ground &nbsp; 76 / 112 &nbsp; 68%</div>
             </div>
 
             <span class="reader-mcp" aria-hidden="true">MCP <svg viewBox="0 0 22 16"><path d="M6 15.5a5 5 0 0 1-.8-9.9A6.5 6.5 0 0 1 17.6 7 4.3 4.3 0 0 1 17 15.5z"/></svg></span>
             <!-- The note shown when the highlight is tapped. Keep its text the same as the note in the story. -->
-            <div class="reader-note" aria-hidden="true"><b>Note</b><p>The sea is his cure for gloom.</p></div>
+            <div class="reader-note" aria-hidden="true"><b>Note</b><p>No destination, no wrong road.</p></div>
             <span class="reader-touch" aria-hidden="true"></span>
           </div>
           <span class="reader-brand" aria-hidden="true">KOReader</span>
@@ -108,46 +116,46 @@
           <div class="phone-bar"><span class="buddy" aria-hidden="true"></span> Assistant <small>KOReader<span> connected</span></small></div>
           <div class="chat">
             <ol data-story>
-              <li class="cue" id="beat-ask" data-focus="reader" data-page="1" data-mark="none" data-wait="1500"
+              <li class="cue" id="beat-ask" data-focus="reader" data-page="6" data-mark="none" data-wait="1500"
                   data-caption="You’re reading on your e-reader."></li>
               <li class="cue" data-mark="select" data-wait="2600"
                   data-caption="A line makes you stop. Select it."></li>
               <li class="you" data-focus="phone"
-                  data-caption="Pick up your phone and ask, in the AI app you already use.">What does he mean by this?</li>
+                  data-caption="Pick up your phone and ask, in the AI app you already use.">What does this passage mean?</li>
               <li class="tool"
                   data-caption="The assistant looks at your reader: the book, the page, what you selected.">Read your selection in KOReader</li>
-              <li class="ai">That he’s low, and has been for a while. A damp, drizzly November: grey, cold, going nowhere. Notice he never says “sad”. When it gets this bad, he goes to sea.</li>
+              <li class="ai">The Cat is being perfectly literal. Alice asks the way but has nowhere in mind, so any road will do. It sounds rude, but it’s a logic lesson with a grin.</li>
 
               <li class="you" id="beat-note"
-                  data-caption="Keep what you worked out. Ask for a note.">Highlight it and note that the sea is his cure for gloom.</li>
+                  data-caption="Keep what you worked out. Ask for a note.">Highlight it and note: no destination, no wrong road.</li>
               <li class="tool"
                   data-caption="The assistant writes into the book on your reader.">Saved a highlight and a note</li>
-              <li class="ai" data-mood="wink" data-wait="2600">Done, it’s in your book. Good note, too. Keep an eye on whether the cure actually works.</li>
+              <li class="ai" data-mood="wink" data-wait="2600">Done, it’s in your book. Good note. The Cat would approve, then vanish.</li>
               <li class="cue" data-focus="reader" data-mark="highlight" data-wait="2600"
                   data-caption="Back on your reader, the passage is highlighted."></li>
               <li class="cue" data-mark="note" data-wait="3600"
                   data-caption="Tap it, and there’s the note."></li>
 
               <li class="you" id="beat-quiz" data-focus="phone" data-mark="highlight"
-                  data-caption="Finished a chapter? Let it test you.">Quiz me on this chapter.</li>
-              <li class="tool">Read chapter 1</li>
-              <li class="ai">Gladly. Ishmael lists the signs that it’s time for him to go to sea. Can you name two?</li>
+                  data-caption="Want to check what stuck? Let it test you.">Quiz me on this chapter so far.</li>
+              <li class="tool">Read chapter 6</li>
+              <li class="ai">Gladly. The chapter is called “Pig and Pepper”. Where does the pig come from?</li>
               <li class="you"
-                  data-caption="It’s a conversation. Answer back.">Stopping at coffin warehouses, and wanting to knock people’s hats off.</li>
-              <li class="ai" data-mood="joke">Two for two. He also follows every funeral he meets. Cheerful fellow.</li>
+                  data-caption="It’s a conversation. Answer back.">It’s the Duchess’s baby. It turns into a pig in Alice’s arms.</li>
+              <li class="ai" data-mood="joke">Correct. Alice’s verdict: an ugly child, but rather a handsome pig. She’s adapting.</li>
 
               <li class="you" id="beat-find"
-                  data-caption="It can search the whole book.">Where does Queequeg first show up? Take me there.</li>
+                  data-caption="It can search the whole book.">Does the Cat come back? Take me there.</li>
               <li class="tool">Searched the book</li>
-              <li class="tool">Turned to page 31</li>
-              <li class="ai" data-mood="wink" data-wait="3400">Chapter 3, “The Spouter-Inn”. I’ll only say Ishmael is about to get a roommate he didn’t ask for. Your reader is there now.</li>
-              <li class="cue" data-focus="reader" data-page="3" data-mark="none" data-wait="3200"
+              <li class="tool">Turned to page 76</li>
+              <li class="ai" data-mood="wink" data-wait="3400">Chapter 8, “The Queen’s Croquet-Ground”. I’ll only say it arrives a piece at a time. Your reader is there now.</li>
+              <li class="cue" data-focus="reader" data-page="8" data-mark="none" data-wait="3200"
                   data-caption="And it can turn your reader to the page."></li>
 
               <li class="you" id="beat-next" data-focus="phone"
                   data-caption="It knows the rest of your library, too.">What should I read after this?</li>
               <li class="tool">Looked through your library</li>
-              <li class="ai" data-mood="joke">Finish this one first! But Conrad’s “Typhoon” is sitting unread in your library: more sea, a fraction of the length.</li>
+              <li class="ai" data-mood="joke">Finish this one first! But “Through the Looking-Glass” is sitting unread in your library: same Alice, more chess.</li>
               <li class="cue" data-focus="both" data-wait="1"
                   data-caption="The book stays on your reader. The conversation stays on your phone."></li>
             </ol>
@@ -230,7 +238,7 @@
     <li><a href="https://github.com/laughedelic/koreader-mcp-cloud-relay">Relay on GitHub</a></li>
     <li><a href="https://koreader.rocks">KOReader</a></li>
   </ul>
-  <p>An independent open-source project, not affiliated with KOReader or with any AI app. The book in the demo is <cite>Moby-Dick</cite>, which is in the public domain.</p>
+  <p>An independent open-source project, not affiliated with KOReader or with any AI app. The book in the demo is <cite>Alice’s Adventures in Wonderland</cite>, which is in the public domain.</p>
 </footer>
 
 <script src="assets/demo.js"></script>

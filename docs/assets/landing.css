@@ -264,7 +264,7 @@
   margin: 0;
   padding: 2.6cqw 3cqw 3.2cqw;
 }
-.reader[data-page="1"][data-mark="note"] .reader-note {
+.reader[data-page="6"][data-mark="note"] .reader-note {
   visibility: visible;
   transition: visibility 0s 0.9s;
 }
@@ -273,37 +273,34 @@
   display: none;
   flex-direction: column;
   height: 100%;
-  padding: 6.5cqw 7cqw 0;
+  padding: 3cqw 7cqw 0;
   font-family: var(--serif);
   font-size: 4.4cqw;
   line-height: 1.5;
 }
-.reader[data-page="1"] .reader-page[data-p="1"],
-.reader[data-page="3"] .reader-page[data-p="3"] {
+.reader[data-page="6"] .reader-page[data-p="6"],
+.reader[data-page="8"] .reader-page[data-p="8"] {
   display: flex;
 }
-.reader-page h3 {
-  margin: 0 0 1.5em;
-  font-size: 1.2em;
-  font-weight: 600;
-  line-height: 1.5;
-  text-align: center;
-}
-.reader-page h3 small {
-  display: block;
-  font-size: 0.8em;
-  font-weight: 400;
-  font-style: italic;
+/* The running head: the book's title, as KOReader can show it above the text. */
+.reader-head {
+  margin-bottom: 4.6cqw;
+  font-family: var(--sans);
+  font-size: 3.1cqw;
+  line-height: 1.2;
 }
 .reader-text {
   /* A whole number of lines, so the last line is never cut in half. */
-  height: 21em;
+  height: 24em;
   overflow: hidden;
   text-align: justify;
   hyphens: auto;
 }
 .reader-text p {
   margin: 0;
+}
+.reader-text p + p {
+  text-indent: 1.3em;
 }
 .reader-status {
   margin-top: auto;
