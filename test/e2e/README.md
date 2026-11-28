@@ -16,8 +16,8 @@ test/e2e/run.sh --only epub --keep-running        # leave KOReader up to poke at
 
 Needs Linux x86_64 with `curl`, `xz`, `python3` and `Xvfb` (or a real X
 display; set `DISPLAY` and you can watch). ImageMagick's `import` is used for
-screenshots if it is installed, and `ss` (iproute2) to report sockets left
-behind after quitting. The relay suite needs `bun`. The first run
+screenshots if it is installed, and `ss` (iproute2), if installed, to report
+sockets left behind after quitting. The relay suite needs `bun`. The first run
 downloads KOReader into `.e2e/` (set `KOREADER_VERSION` for another release);
 logs, screenshots and the books' sidecar folders end up there too.
 
