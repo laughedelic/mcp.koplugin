@@ -18,6 +18,7 @@
   var replay = demo.querySelector("[data-replay]");
   var title = demo.querySelector("[data-chapter]");
   var toggle = demo.querySelector("[data-toggle]");
+  var resume = demo.querySelector("[data-resume]");
   var steps = Array.prototype.slice.call(demo.querySelectorAll("[data-story] > li"));
   var beats = Array.prototype.slice.call(demo.querySelectorAll("[data-goto]"));
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,6 +30,7 @@
   var lastFrame = 0;
   var chapter = { from: 0, length: 1, index: 0 };
   var started = false;
+  var focus = demo.dataset.focus; // where the story is looking; a tap may look elsewhere while paused
 
   function wait(ms, fn) {
     queue.push({ at: base + ms, fn: fn });
@@ -55,8 +57,10 @@
     demo.dataset.state = state;
     toggle.setAttribute("aria-label", { playing: "Pause", paused: "Play", ended: "Play again" }[state]);
     replay.hidden = state !== "ended";
+    resume.hidden = state !== "paused";
     cancelAnimationFrame(frame);
     if (state === "playing") {
+      demo.dataset.focus = focus;
       lastFrame = performance.now();
       frame = requestAnimationFrame(tick);
     }
@@ -147,8 +151,8 @@
   // Passes a step's directions on to the devices. "quiet" skips the animations.
   function direct(step, quiet) {
     var d = step.dataset;
-    var turning = d.focus && d.focus !== demo.dataset.focus;
-    if (d.focus) demo.dataset.focus = d.focus;
+    var turning = d.focus && d.focus !== focus;
+    if (d.focus) demo.dataset.focus = focus = d.focus;
     if (d.caption) caption.textContent = d.caption;
     if (turning && !quiet) {
       // Let the device come forward first, so the change on it is seen happening.
@@ -270,9 +274,20 @@
     if (state === "ended" || !started) start(0);
     else setState(state === "playing" ? "paused" : "playing");
   });
+  resume.addEventListener("click", function () {
+    setState("playing");
+  });
+  // Tapping a device pauses the story and brings that device forward for a closer look.
+  // While paused, tapping the other device brings it forward instead, and tapping the
+  // one in front (or the play button in the middle) carries on.
   Array.prototype.forEach.call(demo.querySelectorAll("[data-device]"), function (device) {
     device.addEventListener("click", function () {
-      demo.dataset.focus = device.dataset.device;
+      var state = demo.dataset.state;
+      var name = device.dataset.device;
+      if (!still && !started) return start(0);
+      if (state === "paused" && demo.dataset.focus === name) return setState("playing");
+      if (state === "playing") setState("paused");
+      demo.dataset.focus = name;
     });
   });
 

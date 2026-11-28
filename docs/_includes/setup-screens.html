@@ -1,0 +1,55 @@
+{%- comment -%}
+  The four screens at the top of "Connect your AI app" in setup.md: what the reader and the
+  phone show while you connect. The wording on the reader follows the plugin's dialogs and
+  the wording of the sign-in page follows the relay's; keep them the same when those change.
+  The pictures are hidden from screen readers; the numbered captions carry the steps.
+{%- endcomment -%}
+{%- capture code_dialog %}
+    <div class="reader-dialog">
+      <b>Connect an AI app</b>
+      <p>In your AI app, add a custom connector with this URL:</p>
+      <p><strong>https://mcp-relay.laughedelic.<wbr>workers.dev/mcp</strong></p>
+      <p>When it asks you to sign in, enter this code:</p>
+      <p class="reader-code">482 913</p>
+      <p><small>Works once, for 10 minutes.</small></p>
+      <div class="reader-buttons"><span>New code</span><span>Done</span></div>
+    </div>
+{%- endcapture %}
+{%- capture connected_message %}
+    <div class="reader-dialog is-info">
+      <p>Assistant is now connected to your reader.</p>
+      <p>You can disconnect it any time in MCP server → Connected apps.</p>
+    </div>
+{%- endcapture %}
+{%- capture add_connector %}
+    <b>Add custom connector</b>
+    <label>Name <span class="phone-field">KOReader</span></label>
+    <label>Server address <span class="phone-field is-address">https://mcp-relay.laughedelic.<wbr>workers.dev/mcp</span></label>
+    <span class="phone-button">Add</span>
+{%- endcapture %}
+{%- capture sign_in %}
+    <span class="phone-url">mcp-relay.laughedelic.workers.dev</span>
+    <b>Connect to KOReader</b>
+    <p>Assistant wants to read the book open on your e-reader.</p>
+    <label>Pairing code <span class="phone-field is-code">482 913</span></label>
+    <p>6 digits, valid for 10 minutes.</p>
+    <span class="phone-button">Connect</span>
+{%- endcapture %}
+<ol class="screens">
+  <li>
+    {% include reader.html overlay=code_dialog %}
+    <p>On your reader, turn on <strong>MCP server</strong>. It shows the server address and a one-time code.</p>
+  </li>
+  <li>
+    {% include phone.html app=add_connector %}
+    <p>On your phone, add a custom connector in your AI app and give it that address.</p>
+  </li>
+  <li>
+    {% include phone.html app=sign_in %}
+    <p>The app opens the sign-in page. Type in the code from your reader.</p>
+  </li>
+  <li>
+    {% include reader.html overlay=connected_message %}
+    <p>Your reader confirms the connection. Start a chat and ask about your book.</p>
+  </li>
+</ol>

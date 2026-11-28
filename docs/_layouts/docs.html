@@ -7,6 +7,9 @@
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
+  {%- if page.devices %}
+  <link rel="stylesheet" href="assets/devices.css">
+  {%- endif %}
 </head>
 <body>
 

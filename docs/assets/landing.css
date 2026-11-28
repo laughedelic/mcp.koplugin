@@ -163,6 +163,47 @@
   gap: 2rem;
 }
 
+/* The play button in the middle of the stage while the story is paused. Tapping a device
+   pauses; this (or the device in front) carries on. It fades back so it hides less. */
+.demo-resume {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  opacity: 0.6;
+  cursor: pointer;
+  animation: resume-in 1.8s ease backwards;
+}
+.demo-resume[hidden] {
+  display: none;
+}
+.demo-resume::before {
+  content: "";
+  margin-left: 0.3rem;
+  border-block: 0.75rem solid transparent;
+  border-inline-start: 1.2rem solid currentColor;
+}
+@keyframes resume-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  12%,
+  60% {
+    opacity: 0.92;
+    transform: none;
+  }
+}
+
 /* The device the story is about steps forward; the other one steps back. */
 .demo [data-device] {
   cursor: pointer;
@@ -174,60 +215,18 @@
   transform: scale(0.95);
 }
 
-/* E-reader. Sizes inside the screen are in cqw so the page lays out the same at any width. */
+/* The devices themselves are drawn in devices.css, which the setup guide shares.
+   Here: how they sit on the stage, and everything that moves. */
 
 .reader {
-  position: relative;
   flex: 0 1 var(--reader-w);
-  min-width: 0;
-  margin: 0;
-  padding: 4.5% 4.5% 9%;
-  border-radius: 1.4rem;
-  background: var(--bezel);
-  box-shadow: 0 1.2rem 2.5rem -1.2rem rgb(0 0 0 / 0.45);
 }
-.reader-screen {
-  position: relative;
-  container-type: inline-size;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  background: var(--eink);
-  color: var(--eink-ink);
+.phone {
+  flex: 0 0 var(--phone-w);
+  height: 34rem;
+  margin-top: 2.5rem;
 }
-/* The name on the frame, where a hardware reader has its maker's. */
-.reader-brand {
-  position: absolute;
-  inset: auto 0 0;
-  height: 9%;
-  display: grid;
-  place-items: center;
-  color: #8d8d86;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-}
-/* The plugin's status in the corner of the screen. It flashes while the assistant
-   is reaching the reader (demo.js sets is-calling). */
-.reader-mcp {
-  position: absolute;
-  top: 2.4cqw;
-  right: 3cqw;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.8cqw;
-  padding: 0.6cqw 1.6cqw;
-  border-radius: 1cqw;
-  font-family: var(--sans);
-  font-size: 2.9cqw;
-  font-weight: 600;
-  line-height: 1.2;
-}
-.reader-mcp svg {
-  width: 4.4cqw;
-  height: 3.2cqw;
-  fill: currentColor;
-}
+/* The MCP mark flashes while the assistant is reaching the reader (demo.js sets is-calling). */
 .demo.is-calling .reader-mcp {
   animation: mcp-call 0.7s step-end infinite;
 }
@@ -241,103 +240,13 @@
     color: inherit;
   }
 }
-/* The note that opens when a highlight is tapped. */
-.reader-note {
-  position: absolute;
-  inset: auto 7cqw 3.5cqw;
-  visibility: hidden;
-  border: 0.6cqw solid var(--eink-ink);
-  border-radius: 1.6cqw;
-  background: var(--eink);
-  font-family: var(--serif);
-  font-size: 4.2cqw;
-  line-height: 1.4;
-}
-.reader-note b {
-  display: block;
-  padding: 1.6cqw 3cqw;
-  border-bottom: 0.4cqw solid var(--eink-ink);
-  font-family: var(--sans);
-  font-size: 3.3cqw;
-}
-.reader-note p {
-  margin: 0;
-  padding: 2.6cqw 3cqw 3.2cqw;
-}
-.reader[data-page="6"][data-mark="note"] .reader-note {
-  visibility: visible;
+/* The note opens a moment after the tap. */
+.reader[data-mark="note"] .reader-note {
   transition: visibility 0s 0.9s;
 }
-.reader-page {
-  position: relative;
-  display: none;
-  flex-direction: column;
-  height: 100%;
-  padding: 3cqw 7cqw 0;
-  font-family: var(--serif);
-  font-size: 4.4cqw;
-  line-height: 1.5;
-}
-.reader[data-page="6"] .reader-page[data-p="6"],
-.reader[data-page="8"] .reader-page[data-p="8"] {
-  display: flex;
-}
-/* The running head: the book's title, as KOReader can show it above the text. */
-.reader-head {
-  margin-bottom: 4.6cqw;
-  font-family: var(--sans);
-  font-size: 3.1cqw;
-  line-height: 1.2;
-}
-.reader-text {
-  /* A whole number of lines, so the last line is never cut in half. */
-  height: 24em;
-  overflow: hidden;
-  text-align: justify;
-  hyphens: auto;
-}
-.reader-text p {
-  margin: 0;
-}
-.reader-text p + p {
-  text-indent: 1.3em;
-}
-.reader-status {
-  margin-top: auto;
-  padding-block: 1.6cqw 2cqw;
-  font-family: var(--sans);
-  font-size: 3.1cqw;
-  text-align: center;
-}
-.reader-status::before {
-  content: "";
-  display: block;
-  height: 0.5cqw;
-  margin-bottom: 1.2cqw;
-  background: linear-gradient(to right, var(--eink-ink) var(--progress, 1%), #b9b9b1 0);
-}
-
-/* The passage: a selection sweeps across it in grey, a saved highlight is dithered. */
-.reader .passage {
-  background: linear-gradient(rgb(28 28 28 / 0.3), rgb(28 28 28 / 0.3)) no-repeat 0 0 / 0% 100%;
-  color: inherit;
-}
+/* A selection sweeps across the passage. */
 .reader[data-mark="select"] .passage {
-  background-size: 100% 100%;
   transition: background-size 1.2s 0.5s linear;
-}
-.reader[data-mark="highlight"] .passage,
-.reader[data-mark="note"] .passage {
-  background: conic-gradient(rgb(28 28 28 / 0.5) 25%, transparent 0) 0 0 / 0.9cqw 0.9cqw;
-}
-.reader[data-mark="highlight"] .passage::after,
-.reader[data-mark="note"] .passage::after {
-  /* KOReader marks a highlight that has a note in the margin. */
-  content: "✎";
-  position: absolute;
-  right: 1.6cqw;
-  font-size: 1.15em;
-  line-height: 1.3;
 }
 /* The finger that makes the selection. demo.js puts it at the start of the passage. */
 .reader-touch {
@@ -386,49 +295,7 @@
   }
 }
 
-/* Phone with a generic chat app */
-
-.phone {
-  --chat-bg: #ffffff;
-  --chat-ink: #1c1c1c;
-  --chat-soft: #6b6b73;
-  --chat-bubble: #f0f0f3;
-  --chat-accent: #2a3fe0;
-  flex: 0 0 var(--phone-w);
-  display: flex;
-  flex-direction: column;
-  height: 34rem;
-  margin-top: 2.5rem;
-  border: 0.5rem solid var(--bezel);
-  border-radius: 2.3rem;
-  background: var(--chat-bg);
-  color: var(--chat-ink);
-  font-size: 0.86rem;
-  line-height: 1.42;
-  overflow: hidden;
-  box-shadow: 0 1.2rem 2.5rem -1.2rem rgb(0 0 0 / 0.45);
-}
-@media (prefers-color-scheme: dark) {
-  .phone {
-    --chat-bg: #1d1d22;
-    --chat-ink: #ececf1;
-    --chat-soft: #a2a2ad;
-    --chat-bubble: #2b2b33;
-    --chat-accent: #5364f5;
-  }
-}
-/* The assistant's face: an orange dot with two white eyes. Each expression is a small
-   drawing; demo.js sets data-mood on .demo for the face in the header, and an answer
-   can carry its own data-mood for the face beside it. */
-.demo {
-  --face-idle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='14' cy='20' rx='3.5' ry='6' fill='white'/%3E%3Cellipse cx='26' cy='20' rx='3.5' ry='6' fill='white'/%3E%3C/svg%3E");
-  --face-look: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='10.5' cy='20.5' rx='3.5' ry='6' fill='white'/%3E%3Cellipse cx='22.5' cy='20.5' rx='3.5' ry='6' fill='white'/%3E%3C/svg%3E");
-  --face-think: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='16.5' cy='15.5' rx='3.5' ry='5' fill='white'/%3E%3Cellipse cx='28.5' cy='15.5' rx='3.5' ry='5' fill='white'/%3E%3C/svg%3E");
-  --face-joke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8.5 23 L12.5 17 L16.5 23 M23.5 23 L27.5 17 L31.5 23' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --face-wink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='14' cy='20' rx='3.5' ry='6' fill='white'/%3E%3Cpath d='M21.5 21.5 Q26 16 30.5 21.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --face-blink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M10.5 20.5 H17.5 M22.5 20.5 H29.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --face: var(--face-idle);
-}
+/* demo.js sets data-mood on .demo for the face in the header. */
 .demo[data-mood="look"] .buddy {
   --face: var(--face-look);
 }
@@ -436,24 +303,11 @@
 .chat .ai.is-typing {
   --face: var(--face-think);
 }
-.demo[data-mood="joke"] .buddy,
-.chat .ai[data-mood="joke"]:not(.is-typing) {
+.demo[data-mood="joke"] .buddy {
   --face: var(--face-joke);
 }
-.demo[data-mood="wink"] .buddy,
-.chat .ai[data-mood="wink"]:not(.is-typing) {
+.demo[data-mood="wink"] .buddy {
   --face: var(--face-wink);
-}
-.buddy,
-.chat .ai::before {
-  border-radius: 50%;
-  background: #d97757 var(--face) center / 100% no-repeat;
-}
-.buddy {
-  align-self: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  margin-right: 0.45rem;
 }
 /* When nothing else is going on, it blinks now and then. */
 .demo[data-mood="idle"] .buddy {
@@ -463,94 +317,6 @@
   96% {
     --face: var(--face-blink);
   }
-}
-.phone-status {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.55rem 1.1rem 0;
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-.phone-status span {
-  margin-right: auto;
-}
-.phone-status svg {
-  height: 0.7rem;
-  fill: currentColor;
-}
-.phone-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.1rem;
-  padding: 0.6rem 1rem 0.7rem;
-  border-bottom: 1px solid var(--chat-bubble);
-  font-weight: 600;
-}
-.phone-bar small {
-  margin-left: auto;
-  color: var(--chat-soft);
-  font-size: 0.78rem;
-  font-weight: 400;
-}
-.phone-bar small::before {
-  content: "";
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  margin-right: 0.4em;
-  border-radius: 50%;
-  background: #2f9e60;
-}
-.chat {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 0;
-  padding: 1.2rem 0.8rem 0.7rem;
-  overflow: hidden;
-  /* Older messages fade out at the top as the conversation grows. */
-  -webkit-mask-image: linear-gradient(transparent, #000 1.2rem);
-  mask-image: linear-gradient(transparent, #000 1.2rem);
-}
-.chat ol {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.chat li {
-  max-width: 94%;
-}
-.chat .cue,
-.chat li.is-waiting {
-  display: none;
-}
-.chat .you {
-  align-self: flex-end;
-  padding: 0.5rem 0.8rem;
-  border-radius: 1.1rem 1.1rem 0.3rem 1.1rem;
-  background: var(--chat-accent);
-  color: #fff;
-}
-.chat .ai {
-  position: relative;
-  margin-left: 1.75rem;
-  padding: 0.55rem 0.8rem;
-  border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
-  background: var(--chat-bubble);
-}
-.chat .ai::before {
-  content: "";
-  position: absolute;
-  left: -1.75rem;
-  bottom: 0;
-  width: 1.4rem;
-  height: 1.4rem;
 }
 /* Before it answers, the assistant is "typing": the text is held back and three dots pulse. */
 .chat .ai.is-typing {
@@ -567,23 +333,6 @@
   50% {
     opacity: 0.3;
   }
-}
-.chat .tool {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--chat-soft);
-  font-size: 0.8rem;
-}
-.chat .tool::before {
-  /* A circled check, drawn as a mask so it takes the text colour. */
-  content: "";
-  flex: none;
-  width: 1.15em;
-  height: 1.15em;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M6.2 10.4 L8.9 13 L13.8 7.6' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M6.2 10.4 L8.9 13 L13.8 7.6' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
 }
 .chat .tool.is-working::before {
   box-sizing: border-box;
@@ -609,16 +358,6 @@
     transform: translateY(0.4rem);
   }
 }
-.phone-input {
-  margin: 0 0.8rem 0.9rem;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--chat-bubble);
-  border-radius: 1.3rem;
-}
-.phone-input span:empty::before {
-  content: attr(data-placeholder);
-  color: var(--chat-soft);
-}
 .phone-input span:not(:empty)::after {
   content: "";
   display: inline-block;
@@ -630,7 +369,7 @@
 }
 
 /* On a phone the two devices overlap, and the one in focus comes to the front,
-   so the whole exchange fits on one screen. Tap either device to bring it forward. */
+   so the whole exchange fits on one screen. */
 @media (max-width: 46rem) {
   .demo-player {
     gap: 0.6rem;

@@ -11,6 +11,7 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/devices.css">
   <link rel="stylesheet" href="assets/landing.css">
 </head>
 <body>
@@ -73,18 +74,19 @@
       </p>
 
       <div class="demo-stage">
+        <button type="button" class="demo-resume" data-resume aria-label="Play" hidden></button>
         <figure class="reader" data-device="reader" data-page="6" data-mark="highlight" aria-label="An e-reader showing Alice’s Adventures in Wonderland in KOReader">
           <div class="reader-screen">
             <div class="reader-page" data-p="6" style="--progress: 48%">
               <div class="reader-head">Alice’s Adventures in Wonderland</div>
               <div class="reader-text" lang="en">
-                <p>“Cheshire Puss,” she began, rather timidly, as she did not at all know whether it would like the name: however, it only grinned a little wider. “Come, it’s pleased so far,” thought Alice, and she went on. “Would you tell me, please, which way I ought to go from here?”</p>
-                <p>“That depends a good deal on where you want to get to,” said the Cat.</p>
-                <p>“I don’t much care where—” said Alice.</p>
-                <p>“<mark class="passage">Then it doesn’t matter which way you go</mark>,” said the Cat.</p>
-                <p>“—so long as I get <em>somewhere</em>,” Alice added as an explanation.</p>
-                <p>“Oh, you’re sure to do that,” said the Cat, “if you only walk long enough.”</p>
-                <p>Alice felt that this could not be denied, so she tried another question. “What sort of people live about here?”</p>
+                <p>‘Cheshire Puss,’ she began, rather timidly, as she did not at all know whether it would like the name: however, it only grinned a little wider. ‘Come, it’s pleased so far,’ thought Alice, and she went on. ‘Would you tell me, please, which way I ought to go from here?’</p>
+                <p>‘That depends a good deal on where you want to get to,’ said the Cat.</p>
+                <p>‘I don’t much care where—’ said Alice.</p>
+                <p>‘<mark class="passage">Then it doesn’t matter which way you go</mark>,’ said the Cat.</p>
+                <p>‘—so long as I get <em>somewhere</em>,’ Alice added as an explanation.</p>
+                <p>‘Oh, you’re sure to do that,’ said the Cat, ‘if you only walk long enough.’</p>
+                <p>Alice felt that this could not be denied, so she tried another question. ‘What sort of people live about here?’</p>
               </div>
               <div class="reader-status">Pig and Pepper &nbsp; 54 / 112 &nbsp; 48%</div>
             </div>
@@ -92,9 +94,9 @@
             <div class="reader-page" data-p="8" style="--progress: 68%">
               <div class="reader-head">Alice’s Adventures in Wonderland</div>
               <div class="reader-text" lang="en">
-                <p>She was looking about for some way of escape, and wondering whether she could get away without being seen, when she noticed a curious appearance in the air: it puzzled her very much at first, but, after watching it a minute or two, she made it out to be a grin, and she said to herself “It’s the Cheshire Cat: now I shall have somebody to talk to.”</p>
-                <p>“How are you getting on?” said the Cat, as soon as there was mouth enough for it to speak with.</p>
-                <p>Alice waited till the eyes appeared, and then nodded. “It’s no use speaking to it,” she thought, “till its ears have come, or at least one of them.” In another minute the whole head appeared, and then Alice put down her flamingo, and began an account of the game, feeling very glad she had someone to listen to her.</p>
+                <p>She was looking about for some way of escape, and wondering whether she could get away without being seen, when she noticed a curious appearance in the air: it puzzled her very much at first, but, after watching it a minute or two, she made it out to be a grin, and she said to herself ‘It’s the Cheshire Cat: now I shall have somebody to talk to.’</p>
+                <p>‘How are you getting on?’ said the Cat, as soon as there was mouth enough for it to speak with.</p>
+                <p>Alice waited till the eyes appeared, and then nodded. ‘It’s no use speaking to it,’ she thought, ‘till its ears have come, or at least one of them.’ In another minute the whole head appeared, and then Alice put down her flamingo, and began an account of the game, feeling very glad she had someone to listen to her.</p>
               </div>
               <div class="reader-status">The Queen’s Croquet-Ground &nbsp; 76 / 112 &nbsp; 68%</div>
             </div>
@@ -238,7 +240,7 @@
     <li><a href="https://github.com/laughedelic/koreader-mcp-cloud-relay">Relay on GitHub</a></li>
     <li><a href="https://koreader.rocks">KOReader</a></li>
   </ul>
-  <p>An independent open-source project, not affiliated with KOReader or with any AI app. The book in the demo is <cite>Alice’s Adventures in Wonderland</cite>, which is in the public domain.</p>
+  <p>An independent open-source project, not affiliated with KOReader or with any AI app. The book in the demo is <cite>Alice’s Adventures in Wonderland</cite>, which is in the public domain; the text is from Project Gutenberg.</p>
 </footer>
 
 <script src="assets/demo.js"></script>

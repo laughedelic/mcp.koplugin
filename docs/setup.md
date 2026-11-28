@@ -1,6 +1,7 @@
 ---
 title: Set up
 description: Install the KOReader MCP plugin, turn on the server and connect Claude or Gemini.
+devices: true
 ---
 
 Setup takes about five minutes: install the plugin, turn on the server, then add the reader to your AI app.
@@ -38,6 +39,12 @@ https://mcp-relay.laughedelic.workers.dev/mcp
 > **What's the relay?** Most AI apps connect from their own servers, so they can't reach a device on your home Wi-Fi directly. The relay is a small open-source service that passes requests between the two. It doesn't store your books or notes. [More about it](privacy.html).
 
 ## 3. Connect your AI app
+
+It goes the same way in every app:
+
+{% include setup-screens.html %}
+
+The screens show sign-in with a pairing code. Version 0.9 and older of the plugin show a device ID and a passcode instead; see [Signing in](#signing-in).
 
 ### Claude
 
