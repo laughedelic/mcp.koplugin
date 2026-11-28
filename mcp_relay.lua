@@ -537,6 +537,23 @@ function MCPRelay:buildHttpRequest(method, parsed_url, body, extra_headers)
     return table.concat(request_lines, "\r\n")
 end
 
+-- Whether the buffered response has its headers and a body as long as its
+-- Content-Length says. Without a Content-Length (e.g. chunked), the end of
+-- the response is the connection closing.
+function MCPRelay:isHttpResponseComplete(buffer)
+    local raw = table.concat(buffer)
+    local header_end = raw:find("\r\n\r\n", 1, true)
+    if not header_end then
+        return false
+    end
+    local headers = raw:sub(1, header_end - 1):lower()
+    if headers:find("\ntransfer%-encoding:") then
+        return false
+    end
+    local length = tonumber(headers:match("\ncontent%-length:%s*(%d+)"))
+    return length ~= nil and #raw - (header_end + 3) >= length
+end
+
 -- Parse HTTP response
 function MCPRelay:parseHttpResponse(raw_response)
     local response = {
@@ -771,8 +788,10 @@ function MCPRelay:httpRequestAsync(request_url, method, body, callback, extra_he
                     table.insert(state.response_buffer, data)
                 end
 
-                if err == "closed" then
-                    -- Connection closed, response complete
+                if err == "closed" or self:isHttpResponseComplete(state.response_buffer) then
+                    -- Connection closed, or the whole body (per Content-Length)
+                    -- is in: a server may keep the connection open despite
+                    -- our "Connection: close" (wrangler dev holds it ~5 s)
                     local raw_response = table.concat(state.response_buffer)
                     local response = self:parseHttpResponse(raw_response)
                     cleanup(true, response)

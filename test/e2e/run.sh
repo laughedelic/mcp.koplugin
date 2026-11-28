@@ -25,15 +25,18 @@ ASSET="koreader-linux-x86_64-$KOREADER_VERSION.tar.xz"
 if [ ! -x "$KO_DIR/lib/koreader/reader.lua" ]; then
     echo "Downloading KOReader $KOREADER_VERSION ($ASSET)"
     rm -rf "$KO_DIR" "$WORK/$ASSET"
-    if command -v gh >/dev/null && [ -n "${GH_TOKEN:-}" ]; then
-        gh release download "$KOREADER_VERSION" --repo koreader/koreader --pattern "$ASSET" --dir "$WORK" || {
-            echo "Recent KOReader releases:"; gh release list --repo koreader/koreader -L 8
-            gh release view --repo koreader/koreader --json tagName,assets --jq '.tagName, .assets[].name'
+    url="https://github.com/koreader/koreader/releases/download/$KOREADER_VERSION/$ASSET"
+    # Plain curl first; `gh` (authenticated, so not rate limited) as a fallback
+    # in CI, where it can also list what releases exist when the tag is wrong.
+    if ! curl -fL --retry 3 -o "$WORK/$ASSET" "$url"; then
+        if command -v gh >/dev/null && [ -n "${GH_TOKEN:-}" ]; then
+            gh release download "$KOREADER_VERSION" --repo koreader/koreader --pattern "$ASSET" --dir "$WORK" || {
+                echo "Recent KOReader releases:"; gh release list --repo koreader/koreader -L 8
+                exit 1
+            }
+        else
             exit 1
-        }
-    else
-        curl -fL --retry 3 -o "$WORK/$ASSET" \
-            "https://github.com/koreader/koreader/releases/download/$KOREADER_VERSION/$ASSET"
+        fi
     fi
     mkdir -p "$KO_DIR"
     tar -xJf "$WORK/$ASSET" -C "$KO_DIR"
