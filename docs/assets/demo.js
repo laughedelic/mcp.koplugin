@@ -16,6 +16,7 @@
   var caption = demo.querySelector("[data-caption]");
   var typed = demo.querySelector("[data-typed]");
   var replay = demo.querySelector("[data-replay]");
+  var title = demo.querySelector("[data-chapter]");
   var toggle = demo.querySelector("[data-toggle]");
   var steps = Array.prototype.slice.call(demo.querySelectorAll("[data-story] > li"));
   var beats = Array.prototype.slice.call(demo.querySelectorAll("[data-goto]"));
@@ -67,7 +68,7 @@
     var letters = step.textContent.trim().length;
     if (step.classList.contains("you")) return { lead: 700, typing: letters * 22 + 450, hold: hold || 700 };
     if (step.classList.contains("tool")) return { lead: 0, typing: 0, hold: (hold || 1300) + 400 };
-    if (step.classList.contains("ai")) return { lead: 500, typing: 0, hold: hold || 1000 + letters * 22 };
+    if (step.classList.contains("ai")) return { lead: 900, typing: 0, hold: hold || 1000 + letters * 22 };
     return { lead: 0, typing: 0, hold: hold || 1800 };
   }
 
@@ -89,6 +90,8 @@
       button.style.setProperty("--played", done ? 1 : Math.max(0, Math.min(1, played)));
       button.setAttribute("aria-current", String(n === chapter.index));
     });
+    var name = beats[chapter.index].textContent.trim();
+    if (title.textContent !== name) title.textContent = name;
   }
 
   // Called when step i begins: notes which chapter it is in and how long that chapter runs.
@@ -196,13 +199,17 @@
     } else if (step.classList.contains("tool")) {
       reveal(step);
       step.classList.add("is-working");
+      demo.classList.add("is-looking");
       wait(t.hold - 400, function () {
         step.classList.remove("is-working");
+        demo.classList.remove("is-looking");
         wait(400, next);
       });
     } else if (step.classList.contains("ai")) {
+      reveal(step);
+      step.classList.add("is-typing");
       wait(t.lead, function () {
-        reveal(step);
+        step.classList.remove("is-typing");
         wait(t.hold, next);
       });
     } else {
@@ -217,8 +224,9 @@
     typed.textContent = "";
     reader.classList.remove("is-refreshing");
     touch.classList.remove("is-pressing");
+    demo.classList.remove("is-looking");
     steps.forEach(function (step, n) {
-      step.classList.remove("is-in", "is-working");
+      step.classList.remove("is-in", "is-working", "is-typing");
       step.classList.toggle("is-waiting", n >= i);
       if (n < i) direct(step, true);
     });

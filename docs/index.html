@@ -27,8 +27,8 @@
 
   <div class="hero">
     <div>
-      <h1><span>Read on e-ink.</span> <span>Talk it over on your phone.</span></h1>
-      <p class="lede">KOReader MCP is a plugin that connects your e-reader to the AI app you already use. The assistant can see the page you're on, search the book, and save highlights and notes back into it.</p>
+      <h1>Every book deserves someone to talk it over with.</h1>
+      <p class="lede">Read on your e-reader and have the conversation on your phone. KOReader MCP is a plugin that connects the two: the AI app you already use can see the page you’re on, search the book, and save highlights and notes back into it.</p>
       <p class="hero-actions">
         <a class="button button--primary" href="setup.html">Set it up</a>
         <a class="button" href="using.html">See what you can ask</a>
@@ -38,7 +38,8 @@
     <!--
       The demo is one story, written as the list in <ol data-story> below. assets/demo.js plays
       the list from top to bottom. Each <li> is one step:
-        class="you" / "ai" / "tool"  a line in the chat ("you" is typed into the input first)
+        class="you" / "ai" / "tool"  a line in the chat ("you" is typed into the input first,
+                                     "ai" shows typing dots first, "tool" spins while it works)
         class="cue"                  nothing in the chat, only the directions below
       Any step can carry directions:
         data-focus="reader|phone|both"  which device steps forward
@@ -55,13 +56,16 @@
       <div class="demo-player">
         <button type="button" class="demo-toggle" data-toggle aria-label="Play" hidden></button>
         <ol class="demo-beats">
-          <li><button type="button" data-goto="beat-ask">Ask a question <i></i></button></li>
-          <li><button type="button" data-goto="beat-note">Save a note <i></i></button></li>
-          <li><button type="button" data-goto="beat-find">Find a place <i></i></button></li>
+          <li><button type="button" data-goto="beat-ask"><span>Ask a question</span> <i></i></button></li>
+          <li><button type="button" data-goto="beat-note"><span>Save a note</span> <i></i></button></li>
+          <li><button type="button" data-goto="beat-quiz"><span>Quiz yourself</span> <i></i></button></li>
+          <li><button type="button" data-goto="beat-find"><span>Find a place</span> <i></i></button></li>
+          <li><button type="button" data-goto="beat-next"><span>What’s next</span> <i></i></button></li>
         </ol>
       </div>
 
       <p class="demo-caption">
+        <b data-chapter></b>
         <span data-caption>Select a passage on your reader, ask about it from your phone, and keep what you work out as a note in the book.</span>
         <button type="button" data-replay hidden>Play again</button>
       </p>
@@ -90,7 +94,7 @@
         </figure>
 
         <div class="phone" data-device="phone" aria-label="A chat app on a phone">
-          <div class="phone-bar">Assistant <small>KOReader connected</small></div>
+          <div class="phone-bar"><span class="buddy" aria-hidden="true"></span> Assistant <small>KOReader<span> connected</span></small></div>
           <div class="chat">
             <ol data-story>
               <li class="cue" id="beat-ask" data-focus="reader" data-page="1" data-mark="none" data-wait="1500"
@@ -101,23 +105,36 @@
                   data-caption="Pick up your phone and ask, in the AI app you already use.">What does he mean by this?</li>
               <li class="tool"
                   data-caption="The assistant looks at your reader: the book, the page, what you selected.">Read your selection in KOReader</li>
-              <li class="ai">“A damp, drizzly November in my soul” is Ishmael’s name for a gloom he can’t shake: grey, cold and going nowhere, like the month. When it sets in, he goes to sea.</li>
+              <li class="ai">That he’s low, and has been for a while. A damp, drizzly November: grey, cold, going nowhere. Notice he never says “sad”. When it gets this bad, he goes to sea.</li>
 
               <li class="you" id="beat-note"
                   data-caption="Keep what you worked out. Ask for a note.">Highlight it and note that the sea is his cure for gloom.</li>
               <li class="tool"
                   data-caption="The assistant writes into the book on your reader.">Saved a highlight and a note</li>
-              <li class="ai" data-wait="1800">Done. It’s highlighted, with the note “The sea is his cure for gloom.”</li>
-              <li class="cue" data-focus="reader" data-mark="highlight" data-wait="3600"
+              <li class="ai" data-wait="2600">Done, it’s in your book. Good note, too. Keep an eye on whether the cure actually works.</li>
+              <li class="cue" data-focus="reader" data-mark="highlight" data-wait="3400"
                   data-caption="Back on your reader, the highlight and the note are in the book."></li>
 
-              <li class="you" id="beat-find" data-focus="phone"
+              <li class="you" id="beat-quiz" data-focus="phone"
+                  data-caption="Finished a chapter? Let it test you.">Quiz me on this chapter.</li>
+              <li class="tool">Read chapter 1</li>
+              <li class="ai">Gladly. Ishmael lists the signs that it’s time for him to go to sea. Can you name two?</li>
+              <li class="you"
+                  data-caption="It’s a conversation. Answer back.">Stopping at coffin warehouses, and wanting to knock people’s hats off.</li>
+              <li class="ai">Two for two. He also follows every funeral he meets. Cheerful fellow.</li>
+
+              <li class="you" id="beat-find"
                   data-caption="It can search the whole book.">Where does Queequeg first show up? Take me there.</li>
               <li class="tool">Searched the book</li>
               <li class="tool">Turned to page 31</li>
-              <li class="ai" data-wait="3200">Chapter 3, “The Spouter-Inn”. He’s the harpooneer Ishmael is told he’ll be sharing a bed with. Your reader is there now.</li>
+              <li class="ai" data-wait="3400">Chapter 3, “The Spouter-Inn”. I’ll only say Ishmael is about to get a roommate he didn’t ask for. Your reader is there now.</li>
               <li class="cue" data-focus="reader" data-page="3" data-mark="none" data-wait="3200"
                   data-caption="And it can turn your reader to the page."></li>
+
+              <li class="you" id="beat-next" data-focus="phone"
+                  data-caption="It knows the rest of your library, too.">What should I read after this?</li>
+              <li class="tool">Looked through your library</li>
+              <li class="ai">Finish this one first! But Conrad’s “Typhoon” is sitting unread in your library: more sea, a fraction of the length.</li>
               <li class="cue" data-focus="both" data-wait="1"
                   data-caption="The book stays on your reader. The conversation stays on your phone."></li>
             </ol>
