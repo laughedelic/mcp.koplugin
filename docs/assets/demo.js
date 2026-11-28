@@ -110,18 +110,19 @@
     return steps.indexOf(document.getElementById(button.dataset.goto));
   }
 
-  // The finger that selects the passage: it lands on the first word and drags to the last.
-  function press() {
+  // The finger on the reader. To select, it lands on the first word of the passage and
+  // drags to the last; to open a note, it taps the middle of the first line.
+  function press(drag) {
     var mark = reader.querySelector('.reader-page[data-p="' + reader.dataset.page + '"] .passage');
     var rects = mark && mark.getClientRects();
     if (!rects || !rects.length) return;
     var screen = touch.parentNode.getBoundingClientRect();
     var first = rects[0];
     var last = rects[rects.length - 1];
-    touch.style.left = first.left - screen.left + "px";
+    touch.style.left = (drag ? first.left : first.left + first.width / 2) - screen.left + "px";
     touch.style.top = first.top - screen.top + first.height / 2 + "px";
-    touch.style.setProperty("--drag-x", last.right - first.left + "px");
-    touch.style.setProperty("--drag-y", last.top - first.top + "px");
+    touch.style.setProperty("--drag-x", (drag ? last.right - first.left : 0) + "px");
+    touch.style.setProperty("--drag-y", (drag ? last.top - first.top : 0) + "px");
     restart(touch, "is-pressing");
   }
 
@@ -138,7 +139,8 @@
     }
     if (d.mark) {
       reader.dataset.mark = d.mark;
-      if (d.mark === "select" && !quiet) press();
+      if (d.mark === "select" && !quiet) press(true);
+      if (d.mark === "note" && !quiet) press(false);
     }
   }
 
@@ -190,6 +192,7 @@
     direct(step);
 
     if (step.classList.contains("you")) {
+      demo.dataset.mood = "idle";
       wait(t.lead, function () {
         type(step.textContent.trim(), function () {
           reveal(step);
@@ -199,17 +202,21 @@
     } else if (step.classList.contains("tool")) {
       reveal(step);
       step.classList.add("is-working");
-      demo.classList.add("is-looking");
+      demo.classList.add("is-calling");
+      demo.dataset.mood = "look";
       wait(t.hold - 400, function () {
         step.classList.remove("is-working");
-        demo.classList.remove("is-looking");
+        demo.classList.remove("is-calling");
+        demo.dataset.mood = "idle";
         wait(400, next);
       });
     } else if (step.classList.contains("ai")) {
       reveal(step);
       step.classList.add("is-typing");
+      demo.dataset.mood = "think";
       wait(t.lead, function () {
         step.classList.remove("is-typing");
+        demo.dataset.mood = step.dataset.mood || "idle";
         wait(t.hold, next);
       });
     } else {
@@ -224,7 +231,8 @@
     typed.textContent = "";
     reader.classList.remove("is-refreshing");
     touch.classList.remove("is-pressing");
-    demo.classList.remove("is-looking");
+    demo.classList.remove("is-calling");
+    demo.dataset.mood = "idle";
     steps.forEach(function (step, n) {
       step.classList.remove("is-in", "is-working", "is-typing");
       step.classList.toggle("is-waiting", n >= i);

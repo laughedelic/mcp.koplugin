@@ -43,7 +43,9 @@
         class="cue"                  nothing in the chat, only the directions below
       Any step can carry directions:
         data-focus="reader|phone|both"  which device steps forward
-        data-mark="none|select|highlight"  what happens to the marked passage on the reader
+        data-mark="none|select|highlight|note"  what happens to the marked passage on the reader
+                                     ("note" taps the highlight and opens its note)
+        data-mood="joke|wink"        on an "ai" line: the face the assistant makes while saying it
         data-page="1|3"              which .reader-page the reader shows
         data-caption="…"             the line of narration above the devices
         data-wait="2000"             how long to stay on this step, in milliseconds
@@ -89,11 +91,20 @@
               <div class="reader-status">The Spouter-Inn &nbsp; 31 / 624 &nbsp; 5%</div>
             </div>
 
+            <span class="reader-mcp" aria-hidden="true">MCP <svg viewBox="0 0 22 16"><path d="M6 15.5a5 5 0 0 1-.8-9.9A6.5 6.5 0 0 1 17.6 7 4.3 4.3 0 0 1 17 15.5z"/></svg></span>
+            <!-- The note shown when the highlight is tapped. Keep its text the same as the note in the story. -->
+            <div class="reader-note" aria-hidden="true"><b>Note</b><p>The sea is his cure for gloom.</p></div>
             <span class="reader-touch" aria-hidden="true"></span>
           </div>
+          <span class="reader-brand" aria-hidden="true">KOReader</span>
         </figure>
 
         <div class="phone" data-device="phone" aria-label="A chat app on a phone">
+          <div class="phone-status" aria-hidden="true">
+            <span>21:14</span>
+            <svg viewBox="0 0 18 13"><path d="M9 13 6.3 10.2a3.8 3.8 0 0 1 5.4 0zM3.6 7.5l1.6 1.6a5.4 5.4 0 0 1 7.6 0l1.6-1.6a7.7 7.7 0 0 0-10.8 0zM.9 4.8l1.6 1.6a9.2 9.2 0 0 1 13 0l1.6-1.6a11.5 11.5 0 0 0-16.2 0z"/></svg>
+            <svg viewBox="0 0 26 13"><path fill-rule="evenodd" d="M3 0h17a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zm0 1.5A1.5 1.5 0 0 0 1.5 3v7A1.5 1.5 0 0 0 3 11.5h17a1.5 1.5 0 0 0 1.5-1.5V3A1.5 1.5 0 0 0 20 1.5zM3 3h13v7H3zM24 4.3c.9.3 1.5 1.2 1.5 2.2s-.6 1.9-1.5 2.2z"/></svg>
+          </div>
           <div class="phone-bar"><span class="buddy" aria-hidden="true"></span> Assistant <small>KOReader<span> connected</span></small></div>
           <div class="chat">
             <ol data-story>
@@ -111,30 +122,32 @@
                   data-caption="Keep what you worked out. Ask for a note.">Highlight it and note that the sea is his cure for gloom.</li>
               <li class="tool"
                   data-caption="The assistant writes into the book on your reader.">Saved a highlight and a note</li>
-              <li class="ai" data-wait="2600">Done, it’s in your book. Good note, too. Keep an eye on whether the cure actually works.</li>
-              <li class="cue" data-focus="reader" data-mark="highlight" data-wait="3400"
-                  data-caption="Back on your reader, the highlight and the note are in the book."></li>
+              <li class="ai" data-mood="wink" data-wait="2600">Done, it’s in your book. Good note, too. Keep an eye on whether the cure actually works.</li>
+              <li class="cue" data-focus="reader" data-mark="highlight" data-wait="2600"
+                  data-caption="Back on your reader, the passage is highlighted."></li>
+              <li class="cue" data-mark="note" data-wait="3600"
+                  data-caption="Tap it, and there’s the note."></li>
 
-              <li class="you" id="beat-quiz" data-focus="phone"
+              <li class="you" id="beat-quiz" data-focus="phone" data-mark="highlight"
                   data-caption="Finished a chapter? Let it test you.">Quiz me on this chapter.</li>
               <li class="tool">Read chapter 1</li>
               <li class="ai">Gladly. Ishmael lists the signs that it’s time for him to go to sea. Can you name two?</li>
               <li class="you"
                   data-caption="It’s a conversation. Answer back.">Stopping at coffin warehouses, and wanting to knock people’s hats off.</li>
-              <li class="ai">Two for two. He also follows every funeral he meets. Cheerful fellow.</li>
+              <li class="ai" data-mood="joke">Two for two. He also follows every funeral he meets. Cheerful fellow.</li>
 
               <li class="you" id="beat-find"
                   data-caption="It can search the whole book.">Where does Queequeg first show up? Take me there.</li>
               <li class="tool">Searched the book</li>
               <li class="tool">Turned to page 31</li>
-              <li class="ai" data-wait="3400">Chapter 3, “The Spouter-Inn”. I’ll only say Ishmael is about to get a roommate he didn’t ask for. Your reader is there now.</li>
+              <li class="ai" data-mood="wink" data-wait="3400">Chapter 3, “The Spouter-Inn”. I’ll only say Ishmael is about to get a roommate he didn’t ask for. Your reader is there now.</li>
               <li class="cue" data-focus="reader" data-page="3" data-mark="none" data-wait="3200"
                   data-caption="And it can turn your reader to the page."></li>
 
               <li class="you" id="beat-next" data-focus="phone"
                   data-caption="It knows the rest of your library, too.">What should I read after this?</li>
               <li class="tool">Looked through your library</li>
-              <li class="ai">Finish this one first! But Conrad’s “Typhoon” is sitting unread in your library: more sea, a fraction of the length.</li>
+              <li class="ai" data-mood="joke">Finish this one first! But Conrad’s “Typhoon” is sitting unread in your library: more sea, a fraction of the length.</li>
               <li class="cue" data-focus="both" data-wait="1"
                   data-caption="The book stays on your reader. The conversation stays on your phone."></li>
             </ol>
