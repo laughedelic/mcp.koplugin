@@ -186,7 +186,8 @@ class KOReader:
             self.log.close()
             # Anything still holding the plugin's port after KOReader quit
             # (for example a child process that inherited the socket)?
-            ss = subprocess.run(["ss", "-tanpH", f"sport = :{PORT}"], capture_output=True, text=True).stdout
+            ss = "" if not shutil.which("ss") else subprocess.run(
+                ["ss", "-tanpH", f"sport = :{PORT}"], capture_output=True, text=True).stdout
             ss = "\n".join(line for line in ss.splitlines() if not line.startswith("TIME-WAIT"))
             if ss.strip():
                 print("   note: sockets on the MCP port after quitting:\n" +
