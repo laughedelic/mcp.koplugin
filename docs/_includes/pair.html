@@ -1,0 +1,10 @@
+{%- comment -%}
+  The reader and the phone side by side: what you ask, and what it does on the reader.
+  Takes the options of reader.html (page, mark, note) and of phone.html (chat).
+  Example, in a docs page:
+    {% raw %}{% include pair.html mark="select" chat="you::What does this mean?|tool::Read your selection in KOReader|ai::…" %}{% endraw %}
+{%- endcomment -%}
+<div class="pair">
+  {% include reader.html page=include.page mark=include.mark note=include.note %}
+  {% include phone.html chat=include.chat %}
+</div>
