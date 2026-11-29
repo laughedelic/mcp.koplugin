@@ -29,6 +29,8 @@ local Memory = {
     -- Timing, in seconds
     SETTLE_DELAY = 20,       -- from the first change to the save (page flipping settles)
     OPEN_DELAY = 3,          -- from opening a book to its first save
+    WARM_DELAY = 2,          -- from the last change to reading the pages around the place
+    WARM_STEP = 1,           -- between two rounds of that, when one was not enough
     PUSH_INTERVAL = 60,      -- least time between two saves while reading
     QUICK_INTERVAL = 16,     -- least time between two saves at all (the relay asks for 15)
     RETRY_INTERVAL = 300,    -- after a failed save
@@ -53,6 +55,7 @@ local Memory = {
     generation = 0,           -- counts changes, to notice ones made during a save
     in_flight = false,        -- a save is on its way (not counting the one sent before sleep)
     push_task = nil,
+    warm_task = nil,
     push_due = 0,             -- when push_task runs (os.time)
     push_seq = 0,             -- counts saves sent, to tell a late answer from the latest
     applied_seq = 0,
@@ -200,6 +203,7 @@ function Memory:markChanged()
     if self.waiting_for_network and os.time() - self.network_checked_at < self.NETWORK_RECHECK then
         return
     end
+    self:scheduleWarm()
     self:schedule(self.SETTLE_DELAY)
 end
 
@@ -225,6 +229,41 @@ function Memory:cancelScheduled()
         UIManager:unschedule(self.push_task)
         self.push_task = nil
     end
+    self:cancelWarm()
+end
+
+function Memory:cancelWarm()
+    if self.warm_task then
+        UIManager:unschedule(self.warm_task)
+        self.warm_task = nil
+    end
+end
+
+-- Read the pages around the place ahead of the next save, once the reader
+-- has been still for a moment. A save that has no time to read (just before
+-- sleep, or before WiFi goes off) then still carries them. A page turn needs
+-- one new page; more are read in short rounds (see warmPageCache).
+function Memory:scheduleWarm(delay)
+    self:cancelWarm()
+    if self:getScope() ~= "pages" or not self:isActive() or self.blocked then
+        return
+    end
+    self.warm_task = function()
+        self.warm_task = nil
+        local ui = self.tools and self.tools.ui
+        if not ui or not ui.document or self:getScope() ~= "pages" then
+            return
+        end
+        local ok, complete = pcall(function()
+            return self:warmPageCache(ui, ui:getCurrentPage(), ui.document:getPageCount())
+        end)
+        if not ok then
+            logger.warn("MCP Memory: Could not read the pages around the current one:", complete)
+        elseif not complete then
+            self:scheduleWarm(self.WARM_STEP)
+        end
+    end
+    UIManager:scheduleIn(delay or self.WARM_DELAY, self.warm_task)
 end
 
 -- Save in `delay` seconds, but no sooner than `gap` seconds after the last save.
