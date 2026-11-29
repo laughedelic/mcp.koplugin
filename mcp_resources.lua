@@ -412,9 +412,11 @@ function MCPResources:getPageTextWithHighlights(page)
             else
                 replacement = "**" .. h.text .. "**"
             end
-            -- Simple string replacement (first occurrence)
+            -- Simple string replacement (first occurrence). The replacement
+            -- is given as a function, so a "%" in a highlight or note is
+            -- kept as it is.
             local escaped_text = h.text:gsub("([%%%^%$%(%)%.%[%]%*%+%-%?])", "%%%1")
-            pageText = pageText:gsub(escaped_text, replacement, 1)
+            pageText = pageText:gsub(escaped_text, function() return replacement end, 1)
         end
     end
 

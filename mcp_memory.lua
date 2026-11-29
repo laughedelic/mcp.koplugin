@@ -65,7 +65,7 @@ local Memory = {
     blocked = nil,            -- message: saving can't work until the device registers again
     waiting_for_network = false,
     network_checked_at = 0,
-    page_cache = nil,         -- { key = "<file>|<pages>", pages = { [n] = text or false } }
+    page_cache = nil,         -- { key = "<file>|<pages>", pages = { [n] = plain text or false } }
     delete_in_flight = {},    -- [key] = true while a deletion request is on its way
     delete_requeued = {},     -- [key] = true if it was asked for again meanwhile
     delete_attempts = 0,
@@ -207,11 +207,11 @@ function Memory:markChanged()
     self:schedule(self.SETTLE_DELAY)
 end
 
--- Highlights changed: page text carries them inline, so it must be read
--- again, and the next save goes out even if it looks the same from outside
--- (an edited note can keep its length and its timestamp, which counts seconds)
+-- Highlights changed: the next save goes out even if it looks the same from
+-- outside (an edited note can keep its length and its timestamp, which
+-- counts seconds). Page text carries highlights inline, but they are marked
+-- when a snapshot is built, so the text that was read stays good.
 function Memory:annotationsChanged()
-    self.page_cache = nil
     self.last_fingerprint = nil
     self:markChanged()
 end
@@ -336,8 +336,9 @@ function Memory:warmPageCache(ui, page, page_count, budget)
                 break
             end
             read_one = true
+            -- The plain text: highlights are marked in prepare()
             local ok, text = pcall(function()
-                return self.tools:getPageTextWithHighlights(number)
+                return self.tools.resources:extractPageText(number)
             end)
             if not ok then
                 logger.warn("MCP Memory: Could not read page", number, text)
@@ -375,7 +376,8 @@ function Memory:prepare(budget)
         complete = ok and result or false
         local cached = self.page_cache and self.page_cache.pages or {}
         build_options.page_text = function(number)
-            return cached[number] or nil
+            local text = cached[number]
+            return text and self.tools:markHighlights(text, number) or nil
         end
     end
 
