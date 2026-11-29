@@ -22,9 +22,25 @@ Long-press any item in a KOReader menu to read its help text.
 | Relay server | The relay's address. Change it only if you [run your own](privacy.html#running-your-own-relay). |
 | Connect an AI app | Shows the server address and a one-time [pairing code](setup.html#pairing-codes) for adding the reader to an AI app. |
 | Connected apps | Lists the apps you've paired. Tap one to disconnect it. |
+| Offline memory | Remote mode only, off by default. Keeps a saved copy of what you're reading on the relay, so your AI app can still answer while the reader is asleep or away. See [below](#offline-memory). |
 | Device ID | The name your reader is registered under at the relay. Tap to reset it: every connected app is disconnected and has to be paired again. |
 
 </div>
+
+## Offline memory
+
+Normally the assistant can only look at your book while the reader is awake and connected. With offline memory on, the reader keeps a saved copy on the relay, and your AI app gets its answers from that copy whenever the reader can't be reached. Those answers say that they come from a saved copy and when it was saved. Once the reader is back, the copy isn't used.
+
+- **Off**: nothing is saved, and a copy saved earlier is deleted.
+- **Save my place, highlights and notes**: the book's details, the page and chapter you're on, the table of contents, and your highlights and notes in that book.
+- **Also save the pages around my place**: the same, plus the text of the page you're on, 2 pages before it and 10 after.
+- **Keep the copy for**: 1, 7 or 30 days after its last update.
+
+Turning it on shows what will be sent and asks you to confirm. A line at the top of the menu shows what is saved and when.
+
+While you read with Wi-Fi on, the reader updates the copy about once a minute, also when the MCP server is off. It never turns Wi-Fi on to do this. There is one copy, for the book you had open last.
+
+The assistant can read from the copy, but turning pages and adding highlights or notes still need the reader itself. See [Privacy and security](privacy.html#offline-memory) for how the copy is protected and when it is deleted.
 
 ## Modes
 
