@@ -14,6 +14,8 @@ The short version: your books stay on your reader. When you ask about one, the p
 
 In [local mode](settings.html#local-mode) there is no relay at all.
 
+The [privacy policy]({{ site.repo }}/blob/main/PRIVACY.md) has the full list of what the public relay stores, for how long, and how to have it deleted.
+
 ## How the relay keeps others out
 
 - Your AI app signs in through a standard OAuth flow and gets an access token that is tied to your reader and expires after an hour.
@@ -21,7 +23,9 @@ In [local mode](settings.html#local-mode) there is no relay at all.
 - The reader proves who it is with its own secret, so knowing your device ID isn't enough to receive your requests.
 - All traffic is encrypted, and the plugin checks the relay's certificate before sending anything. If your reader's date is far off, this check fails. Set the date and time and try again.
 
-## Starting over
+## Disconnecting apps
+
+To disconnect one app, open **MCP server → Connected apps** on the reader and tap it. It loses access until you connect it again.
 
 To cut off every connected app at once, reset the device ID under **Settings → Network → MCP server**. The reader registers again under a new ID with new sign-in details, and you connect your apps again.
 

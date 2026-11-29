@@ -2,6 +2,8 @@
 
 A KOReader plugin that implements a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server, enabling AI assistants to interact with your e-books in real-time.
 
+**[Website and guides](https://laughedelic.github.io/mcp.koplugin/)**: a short demo, setup with pictures, and what you can ask.
+
 <details><summary>What is MCP?</summary>
 
 The Model Context Protocol (MCP) is an open standard that enables AI assistants to securely connect to external data sources and tools. This plugin implements an MCP server that exposes your KOReader book content and functionality to compatible AI assistants.

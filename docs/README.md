@@ -9,6 +9,10 @@ The landing page and docs for the plugin, published to GitHub Pages by `.github/
 
 Every link is relative, so the site works at any address and `index.html` opens straight from disk.
 
+## When to update it
+
+The site describes what the plugin does and how to set it up, so it changes with the plugin. A pull request that changes what people see or do should update these pages too. The table in `CLAUDE.md` at the top of the repository says which pages go with which kind of change.
+
 ## Preview
 
 ```sh

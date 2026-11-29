@@ -72,7 +72,7 @@ Apps that can reach your home network (some desktop tools can) can also connect 
 
 What the sign-in page asks for depends on your plugin version.
 
-- **A pairing code.** Newer versions of the plugin show a 6-digit code under **MCP server → Connect an AI app**. Type it into the sign-in page. Each code works once and expires after 10 minutes, so get a fresh one for each app you connect.
+- **A pairing code.** Versions after 0.9 show a 6-digit code under **MCP server → Connect an AI app**. Type it into the sign-in page. Each code works once and expires after 10 minutes, so get a fresh one for each app you connect.
 - **A device ID and passcode.** Version 0.9 and older show a device ID and a permanent 6-digit passcode. Enter both on the sign-in page. You can look them up under **Settings → Network → MCP server**.
 
 ## 4. Try it
