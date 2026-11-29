@@ -53,12 +53,12 @@ Ask to go somewhere ("take me to chapter 12", "go back to where we started today
 
 {% include pair.html page="8" chat="you::Does the Cat come back? Take me there.|tool::Searched the book|tool::Turned to page 76|ai::Chapter 8, “The Queen’s Croquet-Ground”. Your reader is there now." %}
 
-## Your library
+## Your other books
 
-The assistant can also see your list of books, your collections and your reading history. That's useful for questions like "What did I read last month?" or "Which of my unread books is closest to this one?"
+The assistant can also see the books you've opened on this reader, how far you got in each, and your collections. That's useful for questions like "What did I read last month?" or "Which book that I started should I pick up again?" It doesn't see books you have never opened.
 
 <div class="pair">
-{% include phone.html chat="you::What should I read after this?|tool::Looked through your library|ai-joke::Finish this one first! But “Through the Looking-Glass” is sitting unread in your library: same Alice, more chess." %}
+{% include phone.html chat="you::What should I read after this?|tool::Looked through your reading history|ai-joke::Finish this one first! But you left “Through the Looking-Glass” at 12%: same Alice, more chess." %}
 </div>
 
 ## Ready-made prompts
@@ -84,4 +84,4 @@ Apps that support MCP prompts, such as Claude, offer these as shortcuts:
 
 - **Make a project for a book.** If your AI app has projects, create one for the book or for your reading in general, and add instructions such as "never spoil anything past my current page". The app keeps its memory of that book in one place.
 - **Say where you are.** "So far" and "up to this page" help the assistant stay inside what you've already read.
-- **Save battery.** Set an [idle timeout](settings.html) so the server and Wi-Fi turn off when you stop chatting.
+- **Save battery.** Set an [idle timeout](settings.html) so the server stops by itself when you stop chatting. Wi-Fi stays as it is, so turn it off yourself if you want to.

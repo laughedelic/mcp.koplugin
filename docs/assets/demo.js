@@ -280,7 +280,14 @@
   // Tapping a device pauses the story and brings that device forward for a closer look.
   // While paused, tapping the other device brings it forward instead, and tapping the
   // one in front (or the play button in the middle) carries on.
+  // From the keyboard, a device takes focus and Enter or Space does the same as a tap.
   Array.prototype.forEach.call(demo.querySelectorAll("[data-device]"), function (device) {
+    device.tabIndex = 0;
+    device.addEventListener("keydown", function (event) {
+      if (event.target !== device || (event.key !== "Enter" && event.key !== " ")) return;
+      event.preventDefault();
+      device.click();
+    });
     device.addEventListener("click", function () {
       var state = demo.dataset.state;
       var name = device.dataset.device;

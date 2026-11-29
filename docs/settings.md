@@ -18,7 +18,6 @@ Long-press any item in a KOReader menu to read its help text.
 | --- | --- |
 | Start server automatically | Starts the MCP server when KOReader starts. Needs Wi-Fi. |
 | Idle timeout | Stops the server after this many minutes without a request. Off by default. Five seconds before stopping, the reader shows a notice; tap it to keep the server running. |
-| Turn off WiFi on idle timeout | Also turns Wi-Fi off when the idle timeout stops the server. |
 | Local network only / Remote (via cloud relay) | Chooses the [mode](#modes). |
 | Relay server | The relay's address. Change it only if you [run your own](privacy.html#running-your-own-relay). |
 | Connect an AI app | Shows the server address and a one-time [pairing code](setup.html#pairing-codes) for adding the reader to an AI app. |
@@ -37,7 +36,7 @@ See [Privacy and security](privacy.html) for what the relay does and doesn't see
 
 ### Local mode
 
-In local mode the reader listens on your Wi-Fi network and nothing leaves it. The address looks like `http://192.168.1.50:8788` and is shown when the server starts.
+In local mode the reader listens on your Wi-Fi network and there is no relay in between. The app you connect still receives whatever it asks the reader for, and handles it the way it handles everything else you give it. The address looks like `http://192.168.1.50:8788` and is shown when the server starts.
 
 Local mode only helps if your AI app runs on a device on the same network and connects from that device. Many apps, Claude's mobile app among them, connect from their own servers and can't reach it. It has been tested with GitHub Copilot in VS Code:
 

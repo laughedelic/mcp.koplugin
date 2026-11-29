@@ -35,9 +35,9 @@ Every tool carries MCP annotations. The first four are marked read-only. `goto_p
 | `book://current/bookmarks` | Bookmarks and highlights |
 | `book://current/pages/{range}` | Text of pages, such as `5` or `10-15` |
 | `book://current/chapters/{idx}` | Text of a chapter by index |
-| `library://books` | Every book in the library |
+| `library://books` | The books you have opened on the reader, with how far you got |
 | `library://collections` | Collections |
-| `library://history` | Reading history |
+| `library://history` | The 20 books you opened most recently |
 | `library://books/{path}` | Metadata for one book |
 
 </div>

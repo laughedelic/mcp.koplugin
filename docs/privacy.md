@@ -20,8 +20,8 @@ The [privacy policy]({{ site.repo }}/blob/main/PRIVACY.md) has the full list of 
 
 - You connect an app by typing in a one-time code from your reader's screen, so only someone holding the reader can pair with it. A code works once and expires after 10 minutes.
 - The app then gets an access token through a standard OAuth flow. The token is tied to your reader and expires after an hour.
-- Secrets are generated on the reader. The relay only ever receives their hashes.
-- The reader proves who it is with its own secret, so knowing your device ID isn't enough to receive your requests.
+- The reader proves who it is with a secret it generates itself and sends to the relay over the encrypted connection, so knowing your device ID isn't enough to receive your requests.
+- The relay keeps only hashes of that secret and of pairing codes, not the values themselves.
 - All traffic is encrypted, and the plugin checks the relay's certificate before sending anything. If your reader's date is far off, this check fails. Set the date and time and try again.
 
 ## Disconnecting apps

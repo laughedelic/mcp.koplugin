@@ -10,7 +10,7 @@ Check the reader, in this order:
 1. **Is it awake?** A sleeping reader can't answer. Wake it up.
 2. **Is Wi-Fi on?** KOReader turns Wi-Fi off to save battery on many devices.
 3. **Is the MCP server running?** Open the **Tools** menu. **MCP server** should be ticked and show "remote". If an [idle timeout](settings.html) is set, the server may have stopped by itself.
-4. **Is a book open?** Questions about "this book" need one. Library questions work from the file browser too.
+4. **Is a book open?** Questions about "this book" need one. Questions about your other books work from the file browser too.
 
 Then ask again. There is no need to reconnect the app.
 

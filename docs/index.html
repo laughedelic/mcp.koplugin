@@ -13,6 +13,19 @@
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/devices.css">
   <link rel="stylesheet" href="assets/landing.css">
+  <noscript>
+    <style>
+      /* Nothing plays without JavaScript: show both devices and the whole conversation. */
+      .demo .demo-player { display: none; }
+      .demo[data-focus] [data-device] { opacity: 1; transform: none; cursor: auto; }
+      .demo .phone { height: auto; }
+      .demo .chat { -webkit-mask-image: none; mask-image: none; }
+      @media (max-width: 46rem) {
+        .demo .reader { width: 100%; }
+        .demo .phone { position: static; width: auto; margin-top: 1.2rem; }
+      }
+    </style>
+  </noscript>
 </head>
 <body>
 
@@ -109,7 +122,7 @@
           <span class="reader-brand" aria-hidden="true">KOReader</span>
         </figure>
 
-        <div class="phone" data-device="phone" aria-label="A chat app on a phone">
+        <div class="phone" data-device="phone" role="group" aria-label="A chat app on a phone">
           <div class="phone-status" aria-hidden="true">
             <span>21:14</span>
             <svg viewBox="0 0 18 13"><path d="M9 13 6.3 10.2a3.8 3.8 0 0 1 5.4 0zM3.6 7.5l1.6 1.6a5.4 5.4 0 0 1 7.6 0l1.6-1.6a7.7 7.7 0 0 0-10.8 0zM.9 4.8l1.6 1.6a9.2 9.2 0 0 1 13 0l1.6-1.6a11.5 11.5 0 0 0-16.2 0z"/></svg>
@@ -155,9 +168,9 @@
                   data-caption="And it can turn your reader to the page."></li>
 
               <li class="you" id="beat-next" data-focus="phone"
-                  data-caption="It knows the rest of your library, too.">What should I read after this?</li>
-              <li class="tool">Looked through your library</li>
-              <li class="ai" data-mood="joke">Finish this one first! But “Through the Looking-Glass” is sitting unread in your library: same Alice, more chess.</li>
+                  data-caption="It knows what else you’ve been reading, too.">What should I read after this?</li>
+              <li class="tool">Looked through your reading history</li>
+              <li class="ai" data-mood="joke">Finish this one first! But you left “Through the Looking-Glass” at 12%: same Alice, more chess.</li>
               <li class="cue" data-focus="both" data-wait="1"
                   data-caption="The book stays on your reader. The conversation stays on your phone."></li>
             </ol>
