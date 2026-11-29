@@ -368,6 +368,15 @@
   vertical-align: text-bottom;
 }
 
+/* While a line is spoken (data-voice), the mic lights up (demo.js sets is-listening). */
+.demo.is-listening .phone-mic {
+  fill: var(--chat-accent);
+  animation: listen 1s ease-in-out infinite alternate;
+}
+@keyframes listen {
+  to { transform: scale(1.2); }
+}
+
 /* On a phone the two devices overlap, and the one in focus comes to the front,
    so the whole exchange fits on one screen. */
 @media (max-width: 46rem) {
@@ -437,6 +446,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .demo.is-listening .phone-mic {
+    animation: none;
+  }
   .demo [data-device],
   .reader[data-mark="select"] .passage {
     transition: none;
