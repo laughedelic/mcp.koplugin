@@ -5,7 +5,7 @@ description: The MCP server's settings in KOReader, and the difference between c
 
 ## Where things are
 
-- **Tools → MCP server** turns the server on and off. Long-press it to see connection details or to switch between remote and local mode.
+- **Tools → MCP server** turns the server on and off. Long-press it while the server is running to see connection details, get a pairing code (**Connect an AI app**) or see **Connected apps**. While the server is stopped, a long-press switches between remote and local mode.
 - **Settings → Network → MCP server** has everything else.
 
 Long-press any item in a KOReader menu to read its help text.
@@ -21,7 +21,9 @@ Long-press any item in a KOReader menu to read its help text.
 | Turn off WiFi on idle timeout | Also turns Wi-Fi off when the idle timeout stops the server. |
 | Local network only / Remote (via cloud relay) | Chooses the [mode](#modes). |
 | Relay server | The relay's address. Change it only if you [run your own](privacy.html#running-your-own-relay). |
-| Device ID | The name your reader is registered under at the relay. Tap to reset it and get new sign-in details. |
+| Connect an AI app | Shows the server address and a one-time [pairing code](setup.html#pairing-codes) for adding the reader to an AI app. |
+| Connected apps | Lists the apps you've paired. Tap one to disconnect it. |
+| Device ID | The name your reader is registered under at the relay. Tap to reset it: every connected app is disconnected and has to be paired again. |
 
 </div>
 

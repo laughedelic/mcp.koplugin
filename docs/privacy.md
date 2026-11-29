@@ -18,7 +18,8 @@ The [privacy policy]({{ site.repo }}/blob/main/PRIVACY.md) has the full list of 
 
 ## How the relay keeps others out
 
-- Your AI app signs in through a standard OAuth flow and gets an access token that is tied to your reader and expires after an hour.
+- You connect an app by typing in a one-time code from your reader's screen, so only someone holding the reader can pair with it. A code works once and expires after 10 minutes.
+- The app then gets an access token through a standard OAuth flow. The token is tied to your reader and expires after an hour.
 - Secrets are generated on the reader. The relay only ever receives their hashes.
 - The reader proves who it is with its own secret, so knowing your device ID isn't enough to receive your requests.
 - All traffic is encrypted, and the plugin checks the relay's certificate before sending anything. If your reader's date is far off, this check fails. Set the date and time and try again.
@@ -27,7 +28,7 @@ The [privacy policy]({{ site.repo }}/blob/main/PRIVACY.md) has the full list of 
 
 To disconnect one app, open **MCP server → Connected apps** on the reader and tap it. It loses access until you connect it again.
 
-To cut off every connected app at once, reset the device ID under **Settings → Network → MCP server**. The reader registers again under a new ID with new sign-in details, and you connect your apps again.
+To cut off every connected app at once, reset the device ID under **Settings → Network → MCP server**. The reader registers again under a new ID, and you pair your apps again.
 
 ## Running your own relay
 

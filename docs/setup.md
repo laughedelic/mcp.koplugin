@@ -28,7 +28,7 @@ To update, replace the folder with the new version.
 1. With a book open, tap the top of the screen to open the menu and go to the **Tools** tab.
 2. Tick **MCP server**.
 
-The reader connects to the cloud relay and shows what you need for the next step: the server address and how to sign in. You can bring this up again at any time by long-pressing **MCP server** in the Tools menu.
+The reader connects to the cloud relay. The first time, it then shows what you need for the next step: the server address and a 6-digit pairing code.
 
 Unless you run your own relay, the address is:
 
@@ -44,14 +44,12 @@ It goes the same way in every app:
 
 {% include setup-screens.html %}
 
-The screens show sign-in with a pairing code. Version 0.9 and older of the plugin show a device ID and a passcode instead; see [Signing in](#signing-in).
-
 ### Claude
 
 1. Open [**Settings → Connectors → Add custom connector**](https://claude.ai/settings/connectors?modal=add-custom-connector).
 2. Give it a name, such as "KOReader", and paste the server address.
-3. Claude opens the relay's sign-in page. [Sign in](#signing-in) with what your reader shows.
-4. Start a new chat. The connector is in the **+** menu.
+3. Claude opens the relay's sign-in page. Type in the [pairing code](#pairing-codes) from your reader.
+4. The reader confirms that Claude is connected. Start a new chat; the connector is in the **+** menu.
 
 Once added, the connector works in Claude on the web, desktop and mobile.
 
@@ -59,21 +57,22 @@ Once added, the connector works in Claude on the web, desktop and mobile.
 
 1. In the Gemini app, open **Settings → Developer mode → Create new** (app).
 2. Paste the server address.
-3. [Sign in](#signing-in) on the relay's page with what your reader shows.
+3. On the relay's sign-in page, type in the [pairing code](#pairing-codes) from your reader.
 4. Start a chat and ask about the book you're reading.
 
 ### Other apps
 
-Any app that supports remote MCP servers with OAuth sign-in should work: add the server address as a new MCP server or connector and sign in when asked. If you try one, [tell us how it went]({{ site.repo }}/issues).
+Any app that supports remote MCP servers with OAuth sign-in should work: add the server address as a new MCP server or connector and enter the pairing code when asked. If you try one, [tell us how it went]({{ site.repo }}/issues).
 
 Apps that can reach your home network (some desktop tools can) can also connect without the relay. See [local mode](settings.html#local-mode).
 
-### Signing in
+### Pairing codes
 
-What the sign-in page asks for depends on your plugin version.
+A pairing code proves that the person adding the connector is the one holding the reader.
 
-- **A pairing code.** Versions after 0.9 show a 6-digit code under **MCP server → Connect an AI app**. Type it into the sign-in page. Each code works once and expires after 10 minutes, so get a fresh one for each app you connect.
-- **A device ID and passcode.** Version 0.9 and older show a device ID and a permanent 6-digit passcode. Enter both on the sign-in page. You can look them up under **Settings → Network → MCP server**.
+- **Getting one.** With the server running, long-press **MCP server** in the Tools menu and choose **Connect an AI app**. The same item is under **Settings → Network → MCP server**.
+- **One code, one app.** Each code works once and expires after 10 minutes. For another app, or if the code ran out, tap **New code**.
+- **Seeing who's connected.** **Connected apps**, next to **Connect an AI app**, lists the apps you've paired. Tap one to disconnect it.
 
 ## 4. Try it
 

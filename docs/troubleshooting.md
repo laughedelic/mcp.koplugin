@@ -18,12 +18,16 @@ Then ask again. There is no need to reconnect the app.
 
 - **"Network not available"**: connect to Wi-Fi first.
 - **Stuck connecting to the relay**: check the reader's date and time. If the clock is far off, the secure connection to the relay fails.
-- **"The cloud relay connection stopped"**: if the message says the relay rejected the credentials, reset the device ID under **Settings → Network → MCP server**, then connect your AI app again.
+- **"The cloud relay connection stopped"**: if the message says the relay rejected the credentials, reset the device ID under **Settings → Network → MCP server**, then pair your AI app again.
 
 ## The sign-in page rejects my code
 
-- A pairing code works once and for 10 minutes. Get a new one from **MCP server → Connect an AI app**.
-- With a device ID and passcode, check both for typos. The relay locks sign-in for a while after several wrong tries; wait a few minutes.
+- A pairing code works once and for 10 minutes. Get a new one: with the server running, long-press **MCP server** in the Tools menu and choose **Connect an AI app**.
+- After several wrong tries the relay stops accepting codes for a while. Wait a few minutes, then try with a new code.
+
+## My reader shows a device ID and a passcode, not a code
+
+That's version 0.9 or older of the plugin. [Update it](setup.html#1-install-the-plugin) to get pairing codes. Until then, open **Older plugin?** on the sign-in page and enter the device ID and passcode there.
 
 ## Adding a note hangs in Claude
 
