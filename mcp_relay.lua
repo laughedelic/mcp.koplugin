@@ -538,6 +538,29 @@ function MCPRelay:buildHttpRequest(method, parsed_url, body, extra_headers)
     return table.concat(request_lines, "\r\n")
 end
 
+-- Whether the response received so far has its headers and a body as long
+-- as its Content-Length says. Without a Content-Length (e.g. chunked), the
+-- end of the response is the connection closing. Keeps its progress in
+-- `state` so each chunk costs only its own length once the headers are in.
+function MCPRelay:isHttpResponseComplete(state, chunk)
+    state.received_bytes = (state.received_bytes or 0) + #chunk
+    if state.expected_bytes == nil then
+        local raw = table.concat(state.response_buffer)
+        local header_end = raw:find("\r\n\r\n", 1, true)
+        if not header_end then
+            return false
+        end
+        local headers = raw:sub(1, header_end - 1):lower()
+        local length = tonumber(headers:match("\ncontent%-length:%s*(%d+)"))
+        if length and not headers:find("\ntransfer%-encoding:") then
+            state.expected_bytes = header_end + 3 + length
+        else
+            state.expected_bytes = false -- wait for the connection to close
+        end
+    end
+    return state.expected_bytes ~= false and state.received_bytes >= state.expected_bytes
+end
+
 -- Parse HTTP response
 function MCPRelay:parseHttpResponse(raw_response)
     local response = {
@@ -768,12 +791,16 @@ function MCPRelay:httpRequestAsync(request_url, method, body, callback, extra_he
                 local chunk, err, partial = active_sock:receive("*a")
                 local data = chunk or partial
 
+                local complete = false
                 if data and #data > 0 then
                     table.insert(state.response_buffer, data)
+                    complete = self:isHttpResponseComplete(state, data)
                 end
 
-                if err == "closed" then
-                    -- Connection closed, response complete
+                if err == "closed" or complete then
+                    -- Connection closed, or the whole body (per Content-Length)
+                    -- is in: a server may keep the connection open despite
+                    -- our "Connection: close" (wrangler dev holds it ~5 s)
                     local raw_response = table.concat(state.response_buffer)
                     local response = self:parseHttpResponse(raw_response)
                     cleanup(true, response)
