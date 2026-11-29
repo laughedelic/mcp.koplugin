@@ -164,6 +164,7 @@ function MCP:init()
             if event.event ~= "app_connected" then
                 return
             end
+            logger.info("MCP: app connected:", event.name)
             -- The new app can only read a copy saved after it connected
             MCPMemory:onAppConnected()
             -- The code is single use, so the pairing dialog has done its job
