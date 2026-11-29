@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.laughedelic/koreader",
   "title": "KOReader",
-  "description": "Read, search and annotate the book open in KOReader on your e-reader, paired with a one-time code.",
-  "version": "0.10.0",
-  "websiteUrl": "https://github.com/laughedelic/mcp.koplugin",
+  "description": "Read, search and annotate the book open in KOReader.",
+  "version": "0.10.1",
+  "websiteUrl": "https://laughedelic.github.io/mcp.koplugin/",
   "repository": {
     "url": "https://github.com/laughedelic/mcp.koplugin",
     "source": "github"

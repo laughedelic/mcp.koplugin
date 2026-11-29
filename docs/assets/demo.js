@@ -169,13 +169,19 @@
     if (!quiet) step.classList.add("is-in");
   }
 
-  function type(text, done) {
+  // Types the text into the input, a letter at a time. Spoken text (voice) comes in a word at a
+  // time while the mic is lit, at about the same overall pace.
+  function type(text, done, voice) {
+    var words = text.split(" ");
     var n = 0;
+    var total = voice ? words.length : text.length;
+    if (voice) demo.classList.add("is-listening");
     (function key() {
-      typed.textContent = text.slice(0, n);
-      if (n++ < text.length) return wait(22, key);
+      typed.textContent = voice ? words.slice(0, n).join(" ") : text.slice(0, n);
+      if (n++ < total) return wait(voice ? (22 * text.length) / words.length : 22, key);
       wait(450, function () {
         typed.textContent = "";
+        demo.classList.remove("is-listening");
         done();
       });
     })();
@@ -201,7 +207,7 @@
         type(step.textContent.trim(), function () {
           reveal(step);
           wait(t.hold, next);
-        });
+        }, "voice" in step.dataset);
       });
     } else if (step.classList.contains("tool")) {
       reveal(step);
@@ -235,7 +241,7 @@
     typed.textContent = "";
     reader.classList.remove("is-refreshing");
     touch.classList.remove("is-pressing");
-    demo.classList.remove("is-calling");
+    demo.classList.remove("is-calling", "is-listening");
     demo.dataset.mood = "idle";
     steps.forEach(function (step, n) {
       step.classList.remove("is-in", "is-working", "is-typing");

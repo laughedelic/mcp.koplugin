@@ -20,22 +20,18 @@ The Model Context Protocol (MCP) is an open standard that enables AI assistants 
 - **Local Network Protection**: Requests from web pages on other sites are rejected (Origin validation against DNS rebinding)
 - **Cloud Relay**: Access your e-reader from anywhere via a cloud relay
 
-### Why not just use the [KOAssistant plugin](https://github.com/zeeyado/koassistant.koplugin)?
+### How is this different from KOAssistant?
 
-It's a great plugin and I recommend trying it out! I personally use _both_. 
+[KOAssistant](https://github.com/zeeyado/koassistant.koplugin) is a well-established AI plugin that runs on the reader itself, and it's very good at quick help while you read. KOReader MCP takes the opposite approach: instead of bringing an AI chat onto the e-reader, it brings your book into the AI app you already use.
 
-- KOAssistant uses an API and requires setting up access keys (not a problem, but a bit more technical setup)
-- It's very convenient for quick interaction _on-device_: e.g. translating or explaining selected text
-- It's not great for longer interactions that require _typing_ which is usually a _pain on e-readers_
-- While KOAssistant chats can be saved, they will not appear in your main AI assistant app's chat history (which _may_ be desired because of the memories that your AI assistant builds over time)
+- **Type comfortably, or just talk.** The book stays on the e-reader, and you chat from your phone or laptop, with a real keyboard or voice input. E-readers are built for reading, not writing, and long discussions don't have to mean typing on an e-ink screen
+- **Use the AI app and plan you already have.** Claude, ChatGPT, Gemini or any other MCP client. You add the reader as a connector and pair it once, with nothing else to set up on the reader
+- **Keep your reading chats with all your other chats.** History and memories live in your AI app, so it can connect today's chapter to last month's discussion, or to a different book entirely (if you want it to)
+- **Let the AI work with the book.** It reads the page, chapter or search results it needs, jumps to a page, and saves highlights and notes back to the reader
 
-### Where does KOReader MCP shine?
+This is especially handy when studying or reading on complex topics (research, philosophy, technical books), where you want to discuss ideas and think out loud.
 
-- You are reading a book and want to have a full conversation about it with your AI assistant (e.g., Claude, ChatGPT, DeepSeek or even local LLMs)
-- It can be especially useful when studying or reading on complex topics (research, philosophy, technical books), where you want to discuss ideas and brainstorm
-- You can open a chat on your phone or computer, and talk to the AI about your current reading context without finicky interactions on the slow e-reader screen
-- The chat _history_ and _memories_ are stored in your AI assistant app, keeping everything in one place and allowing for richer interactions over time (e.g. making connections between conversations or even different books)
-  - Note: this is optional and is totally up to you how you want to use it
+The two plugins work well side by side. I use both: KOAssistant for quick lookups and translations on the device, KOReader MCP for longer conversations about what I'm reading.
 
 ## Installation
 
