@@ -42,7 +42,7 @@
   <div class="hero">
     <div>
       <h1>Every book deserves someone to talk it over with.</h1>
-      <p class="lede">Read on your e-reader and have the conversation on your phone. KOReader MCP is a plugin that connects the two: the AI app you already use can see the page you’re on, search the book, and save highlights and notes back into it.</p>
+      <p class="lede">Read on your e-reader and have the conversation on your phone, typed or spoken. KOReader MCP is a plugin that connects the two: the AI app you already use can see the page you’re on, search the book, and save highlights and notes back into it.</p>
       <p class="hero-actions">
         <a class="button button--primary" href="setup.html">Set it up</a>
         <a class="button" href="using.html">See what you can ask</a>
@@ -54,6 +54,8 @@
       the list from top to bottom. Each <li> is one step:
         class="you" / "ai" / "tool"  a line in the chat ("you" is typed into the input first,
                                      "ai" shows typing dots first, "tool" spins while it works)
+        data-voice                   on a "you" line: it is spoken, not typed (the mic lights up
+                                     and the words come in one at a time)
         class="cue"                  nothing in the chat, only the directions below
       Any step can carry directions:
         data-focus="reader|phone|both"  which device steps forward
@@ -155,8 +157,8 @@
                   data-caption="Want to check what stuck? Let it test you.">Quiz me on this chapter so far.</li>
               <li class="tool">Read chapter 6</li>
               <li class="ai">Gladly. The chapter is called “Pig and Pepper”. Where does the pig come from?</li>
-              <li class="you"
-                  data-caption="It’s a conversation. Answer back.">It’s the Duchess’s baby. It turns into a pig in Alice’s arms.</li>
+              <li class="you" data-voice
+                  data-caption="It’s a conversation. Answer back, or just say it out loud.">It’s the Duchess’s baby. It turns into a pig in Alice’s arms.</li>
               <li class="ai" data-mood="joke">Correct. Alice’s verdict: an ugly child, but rather a handsome pig. She’s adapting.</li>
 
               <li class="you" id="beat-find"
@@ -175,7 +177,7 @@
                   data-caption="The book stays on your reader. The conversation stays on your phone."></li>
             </ol>
           </div>
-          <div class="phone-input" aria-hidden="true"><span data-typed data-placeholder="Ask about your book"></span></div>
+          <div class="phone-input" aria-hidden="true"><span data-typed data-placeholder="Ask about your book"></span><svg class="phone-mic" viewBox="0 0 16 20"><path d="M8 13a3 3 0 0 0 3-3V3a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3zm5.5-3a5.5 5.5 0 0 1-4.7 5.4V18h2.7v2h-7v-2h2.7v-2.6A5.5 5.5 0 0 1 2.5 10h1.6a3.9 3.9 0 0 0 7.8 0z"/></svg></div>
         </div>
       </div>
     </section>
@@ -202,7 +204,7 @@
     <div class="reasons">
       <div>
         <h3>Typing on e-ink is slow</h3>
-        <p>Your reader is great for reading and bad for writing. Keep the book there and have the conversation on a real keyboard.</p>
+        <p>Your reader is great for reading and bad for writing. Keep the book there and have the conversation on your phone or laptop: type on a real keyboard, or just talk.</p>
       </div>
       <div>
         <h3>Your chats stay in one place</h3>
