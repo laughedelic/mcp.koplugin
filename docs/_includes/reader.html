@@ -1,0 +1,42 @@
+{%- comment -%}
+  An e-reader showing the demo book, for pictures in the docs. Options:
+    page="6|8"                       which page it shows (6 is the default)
+    mark="none|select|highlight|note"  what the marked passage on page 6 looks like
+    note="…"                         the note that mark="note" opens
+    overlay=…                        HTML for a KOReader dialog drawn over the page
+  The two pages are the same ones the landing page shows. They are written out here and
+  in index.html, so a change to the book text goes in both.
+  The text is from Project Gutenberg's edition of Alice's Adventures in Wonderland.
+{%- endcomment -%}
+<div class="reader" data-page="{{ include.page | default: '6' }}" data-mark="{{ include.mark | default: 'none' }}" aria-hidden="true">
+  <div class="reader-screen">
+    <div class="reader-page" data-p="6" style="--progress: 48%">
+      <div class="reader-head">Alice’s Adventures in Wonderland</div>
+      <div class="reader-text" lang="en">
+        <p>‘Cheshire Puss,’ she began, rather timidly, as she did not at all know whether it would like the name: however, it only grinned a little wider. ‘Come, it’s pleased so far,’ thought Alice, and she went on. ‘Would you tell me, please, which way I ought to go from here?’</p>
+        <p>‘That depends a good deal on where you want to get to,’ said the Cat.</p>
+        <p>‘I don’t much care where—’ said Alice.</p>
+        <p>‘<mark class="passage">Then it doesn’t matter which way you go</mark>,’ said the Cat.</p>
+        <p>‘—so long as I get <em>somewhere</em>,’ Alice added as an explanation.</p>
+        <p>‘Oh, you’re sure to do that,’ said the Cat, ‘if you only walk long enough.’</p>
+        <p>Alice felt that this could not be denied, so she tried another question. ‘What sort of people live about here?’</p>
+      </div>
+      <div class="reader-status">Pig and Pepper &nbsp; 54 / 112 &nbsp; 48%</div>
+    </div>
+    <div class="reader-page" data-p="8" style="--progress: 68%">
+      <div class="reader-head">Alice’s Adventures in Wonderland</div>
+      <div class="reader-text" lang="en">
+        <p>She was looking about for some way of escape, and wondering whether she could get away without being seen, when she noticed a curious appearance in the air: it puzzled her very much at first, but, after watching it a minute or two, she made it out to be a grin, and she said to herself ‘It’s the Cheshire Cat: now I shall have somebody to talk to.’</p>
+        <p>‘How are you getting on?’ said the Cat, as soon as there was mouth enough for it to speak with.</p>
+        <p>Alice waited till the eyes appeared, and then nodded. ‘It’s no use speaking to it,’ she thought, ‘till its ears have come, or at least one of them.’ In another minute the whole head appeared, and then Alice put down her flamingo, and began an account of the game, feeling very glad she had someone to listen to her.</p>
+      </div>
+      <div class="reader-status">The Queen’s Croquet-Ground &nbsp; 76 / 112 &nbsp; 68%</div>
+    </div>
+    <span class="reader-mcp">MCP <svg viewBox="0 0 22 16"><path d="M6 15.5a5 5 0 0 1-.8-9.9A6.5 6.5 0 0 1 17.6 7 4.3 4.3 0 0 1 17 15.5z"/></svg></span>
+    {%- if include.note %}
+    <div class="reader-note"><b>Note</b><p>{{ include.note }}</p></div>
+    {%- endif %}
+    {{- include.overlay }}
+  </div>
+  <span class="reader-brand">KOReader</span>
+</div>
