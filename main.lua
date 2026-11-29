@@ -498,10 +498,14 @@ function MCP:buildSettingsMenu(existing_items)
         radio = true,
         keep_menu_open = true,
         callback = function(touchmenu_instance)
-            self:setServerMode("local")
-            -- If server is running, restart with new mode
-            if shared_state.server_running then
+            -- If server is running, restart with new mode. It stops in the
+            -- mode it was started in (offline memory says goodbye to the relay)
+            local was_running = shared_state.server_running
+            if was_running then
                 self:stopServer()
+            end
+            self:setServerMode("local")
+            if was_running then
                 self:startServer()
             end
             self:refreshSettingsMenu(touchmenu_instance)
@@ -518,10 +522,14 @@ function MCP:buildSettingsMenu(existing_items)
         radio = true,
         keep_menu_open = true,
         callback = function(touchmenu_instance)
-            self:setServerMode("remote")
-            -- If server is running, restart with new mode
-            if shared_state.server_running then
+            -- If server is running, restart with new mode. It stops in the
+            -- mode it was started in (offline memory says goodbye to the relay)
+            local was_running = shared_state.server_running
+            if was_running then
                 self:stopServer()
+            end
+            self:setServerMode("remote")
+            if was_running then
                 self:startServer()
             end
             self:refreshSettingsMenu(touchmenu_instance)
@@ -799,13 +807,16 @@ function MCP:buildMemoryMenu()
         separator = true,
     })
 
-    -- Turning it on (from off) asks first, and says what is sent where
+    -- Turning it on, or adding the page text, asks first and says what is sent where
     local function choose(scope, touchmenu_instance)
         local function apply()
             MCPMemory:setScope(scope)
             self:refreshSettingsMenu(touchmenu_instance)
         end
-        if scope == nil or MCPMemory:isOn() then
+        -- No question when nothing more than before will be sent: turning
+        -- it off, keeping the choice, or dropping the page text
+        local current = MCPMemory:getScope()
+        if scope == nil or scope == current or (scope == "position" and current == "pages") then
             apply()
             return
         end
@@ -815,9 +826,10 @@ function MCP:buildMemoryMenu()
             or _("the title and author of the book you're reading, your place in it, its table of contents, and your highlights and notes")
         local ConfirmBox = require("ui/widget/confirmbox")
         UIManager:show(ConfirmBox:new {
-            text = T(_("Save a copy for when the reader is offline?\n\nYour reader will send the relay %1. Connected AI apps can then answer from that copy while the reader is asleep or away.\n\nThe copy is stored encrypted, and opening it takes one of your connected AI apps. It is replaced as you read and deleted %2 days after its last update. Choose Off to delete it."),
+            text = T(_("%1\n\nYour reader will send the relay %2. Connected AI apps can then answer from that copy while the reader is asleep or away.\n\nThe copy is stored encrypted, and opening it takes one of your connected AI apps. It is replaced as you read and deleted %3 days after its last update. Choose Off to delete it."),
+                current and _("Also save the text of the pages around your place?") or _("Save a copy for when the reader is offline?"),
                 what, MCPMemory:getRetentionDays()),
-            ok_text = _("Turn on"),
+            ok_text = current and _("Save pages") or _("Turn on"),
             ok_callback = apply,
         })
     end
@@ -865,7 +877,7 @@ function MCP:buildMemoryMenu()
     local retention_items = {}
     local limits = MCPMemory:getLimits()
     local max_days = limits and limits.maxRetentionDays or MCPMemory.DEFAULT_RETENTION_DAYS
-    for _, days in ipairs(MCPMemory.RETENTION_CHOICES) do
+    for _i, days in ipairs(MCPMemory.RETENTION_CHOICES) do
         if days <= max_days then
             table.insert(retention_items, {
                 text = days == 1 and _("1 day") or T(_("%1 days"), days),
@@ -1019,7 +1031,7 @@ function MCP:stopServer()
         -- Offline memory: save what changed and tell the relay the reader is
         -- going (a short wait, and only if it is turned on)
         if not shared_state.relay.halted then
-            MCPMemory:leave()
+            MCPMemory:leave(true)
         end
         self:stopRelay(true) -- silent mode
     end
@@ -1918,6 +1930,10 @@ function MCP:onSuspend()
     -- Stop server when device suspends to save battery
     if shared_state.server_running then
         self:stopServer()
+    else
+        -- Offline memory also works with the server off: save where the
+        -- user stopped before the reader sleeps
+        MCPMemory:leave(false)
     end
 end
 

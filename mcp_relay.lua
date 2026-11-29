@@ -900,12 +900,16 @@ function MCPRelay:httpRequestBlocking(request_url, method, body, extra_headers, 
     if not sent then
         return fail("Send failed: " .. tostring(send_err))
     end
-    sock:settimeout(remaining())
     -- Read the headers, then exactly the announced body: waiting for the
-    -- server to close the connection could take the whole timeout
+    -- server to close the connection could take the whole timeout. Every
+    -- read gets only what is left of it, so a slow answer can't add up.
     local lines = {}
     local content_length
     while true do
+        if socket.gettime() >= deadline then
+            return fail("Receive error: timeout")
+        end
+        sock:settimeout(remaining())
         local line, line_err = sock:receive("*l")
         if not line then
             return fail("Receive error: " .. tostring(line_err))
@@ -919,16 +923,21 @@ function MCPRelay:httpRequestBlocking(request_url, method, body, extra_headers, 
             content_length = tonumber(length)
         end
     end
+    if socket.gettime() >= deadline then
+        return fail("Receive error: timeout")
+    end
+    sock:settimeout(remaining())
     local response_body, body_err, partial
     if content_length then
         response_body, body_err, partial = sock:receive(content_length)
+        if not response_body then
+            -- Half an answer is no answer: the caller must not read it as success
+            return fail("Receive error: answer cut short (" .. tostring(body_err) .. ")")
+        end
     else
         response_body, body_err, partial = sock:receive("*a")
     end
     pcall(function() sock:close() end)
-    if not response_body and content_length then
-        logger.warn("MCP Relay: Blocking request body cut short:", body_err)
-    end
     return self:parseHttpResponse(table.concat(lines, "\r\n") .. "\r\n\r\n" .. (response_body or partial or ""))
 end
 

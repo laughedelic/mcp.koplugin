@@ -31,7 +31,7 @@ The [privacy policy]({{ site.repo }}/blob/main/PRIVACY.md) has the full list of 
 - The relay encrypts the copy as soon as it arrives. The key that opens it exists only inside the sign-in of each AI app you connected, and the relay can use it only while that app presents its valid access token. A copy of the relay's storage alone can't be read.
 - The copy is readable inside the relay's program at two moments: when it arrives from your reader, and when one of your connected apps asks about your book while the reader is offline. It is not logged and not used for anything else.
 - Only your reader can save, replace or delete the copy. Only apps you connected get answers from it.
-- It is deleted when you set offline memory to **Off**, when you reset the device ID, when you disconnect the last app that could open it, and 30 days after its last update at the latest (you can choose 1 or 7 days).
+- It is deleted when you set offline memory to **Off**, when you stop saving pages (a copy without page text takes its place), when you reset the device ID, when you disconnect the last app that could open it, and 30 days after its last update at the latest (you can choose 1 or 7 days).
 
 ## Disconnecting apps
 

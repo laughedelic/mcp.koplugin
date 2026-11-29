@@ -29,7 +29,7 @@ When your e-reader is asleep or away, the relay answers your AI app itself: it s
 
 ## Offline memory (optional, off by default)
 
-If you turn on **Offline memory** in the MCP server settings, your e-reader sends the relay a copy of what you are reading, so connected AI apps can still answer questions while the e-reader is asleep or away. Nothing is sent for this purpose unless you turn it on, and the reader asks you to confirm first.
+If you turn on **Offline memory** in the MCP server settings, your e-reader sends the relay a copy of what you are reading, so connected AI apps can still answer questions while the e-reader is asleep or away. Nothing is sent for this purpose unless you turn it on, and the reader asks you to confirm first. It asks again before it starts sending the text of pages.
 
 The copy holds:
 
@@ -51,6 +51,7 @@ When it is deleted:
 
 - when you set offline memory to **Off** (right away, or as soon as the e-reader is next online)
 - when you reset the device ID or change the relay URL (the same way)
+- when you switch from saving pages to saving only your place, highlights and notes (the copy with page text is deleted the same way, before a new one without it is saved)
 - 30 days after its last update (you can choose 1 or 7 days instead)
 - when you disconnect the last AI app that could open it
 - whenever a newer copy replaces it

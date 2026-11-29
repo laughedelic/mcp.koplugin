@@ -73,19 +73,21 @@ local function formatAuthors(authors)
 end
 
 -- The page number of an annotation. Reflowable books keep a position string
--- in `page` and the number in `pageno`.
+-- in `page` and a number in `pageno`; that number is from the layout the
+-- book had when KOReader last updated it (it only does so on saving or
+-- closing after a font or margin change), so the position is asked first.
 local function annotationPage(doc, item)
     if type(item.page) == "number" then
         return item.page
-    end
-    if type(item.pageno) == "number" then
-        return item.pageno
     end
     if type(item.page) == "string" and doc.getPageFromXPointer then
         local ok, page = pcall(doc.getPageFromXPointer, doc, item.page)
         if ok and type(page) == "number" then
             return page
         end
+    end
+    if type(item.pageno) == "number" then
+        return item.pageno
     end
     return nil
 end
@@ -97,7 +99,7 @@ local function chapterFor(toc, page, page_count)
     for i, item in ipairs(toc) do
         local start = item.page or 0
         if start <= page then
-            current = { name = item.title or "", index = i, start_page = start }
+            current = { name = clip(item.title, Snapshot.MAX_TITLE_BYTES) or "", index = i, start_page = start }
         elseif current then
             next_start = start
             break

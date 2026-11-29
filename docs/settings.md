@@ -36,9 +36,9 @@ Normally the assistant can only look at your book while the reader is awake and 
 - **Also save the pages around my place**: the same, plus the text of the page you're on, 2 pages before it and 10 after.
 - **Keep the copy for**: 1, 7 or 30 days after its last update.
 
-Turning it on shows what will be sent and asks you to confirm. A line at the top of the menu shows what is saved and when.
+Turning it on shows what will be sent and asks you to confirm, and so does adding the page text later. Going back from saved pages to place and notes deletes the copy that held page text before a new one is saved. A line at the top of the menu shows what is saved and when.
 
-While you read with Wi-Fi on, the reader updates the copy about once a minute, also when the MCP server is off. It never turns Wi-Fi on to do this. There is one copy, for the book you had open last.
+While you read with Wi-Fi on, the reader updates the copy about once a minute, also when the MCP server is off, and once more when you close the book or the reader goes to sleep. It never turns Wi-Fi on to do this. There is one copy, for the book you had open last.
 
 The assistant can read from the copy, but turning pages and adding highlights or notes still need the reader itself. See [Privacy and security](privacy.html#offline-memory) for how the copy is protected and when it is deleted.
 

@@ -601,8 +601,15 @@ def run_memory_suite(relay, book, kind, args, work):
         return False
 
     def saved():
+        """What the relay holds, or None if it has no offline memory: an older
+        relay has no /snapshot at all, and one with it turned off says so.
+        Any other answer is a failure, not a reason to skip."""
         st, _, body = relay_request(relay, "/snapshot", headers=device_headers)
-        return json.loads(body) if st == 200 else None
+        if st in (404, 405):
+            return None
+        assert st == 200, f"GET /snapshot answered {st}: {body[:300]}"
+        info = json.loads(body)
+        return None if info.get("enabled") is False else info
 
     def step(label, fn):
         try:
