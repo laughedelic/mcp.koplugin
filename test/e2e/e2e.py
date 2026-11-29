@@ -522,6 +522,15 @@ def run_relay_suite(relay, book, args, work):
         TARGET["url"] = relay + "/mcp"
         TARGET["token"] = oauth_pair(relay, pairing["code"])
         print("   ok    paired an app with a pairing code (OAuth + PKCE)")
+        # The relay tells the reader that an app connected (closes the code dialog)
+        deadline = time.time() + 15
+        while time.time() < deadline and "app connected:" not in ko.log_path.read_text(errors="replace"):
+            time.sleep(0.5)
+        if "app connected:" in ko.log_path.read_text(errors="replace"):
+            print("   ok    app_connected_event")
+        else:
+            failures.append("app_connected_event")
+            print("   FAIL  app_connected_event: the reader never logged the relay's app_connected event")
         ctx = {"work": work, "name": name}
         for test in RELAY_TESTS:
             try:

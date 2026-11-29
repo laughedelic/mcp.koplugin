@@ -142,6 +142,7 @@ function MCP:init()
             if event.event ~= "app_connected" then
                 return
             end
+            logger.info("MCP: app connected:", event.name)
             -- The code is single use, so the pairing dialog has done its job
             if shared_state.pairing_dialog then
                 UIManager:close(shared_state.pairing_dialog)
