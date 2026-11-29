@@ -2,6 +2,8 @@
 
 A KOReader plugin that implements a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server, enabling AI assistants to interact with your e-books in real-time.
 
+**[Website and guides](https://laughedelic.github.io/mcp.koplugin/)**: a short demo, setup with pictures, and what you can ask.
+
 <details><summary>What is MCP?</summary>
 
 The Model Context Protocol (MCP) is an open standard that enables AI assistants to securely connect to external data sources and tools. This plugin implements an MCP server that exposes your KOReader book content and functionality to compatible AI assistants.
@@ -79,7 +81,6 @@ It finds KOReader's folder on Kobo, Kindle, Android and PocketBook, or takes the
    - **Idle timeout**: Set inactivity period before auto-stopping the server.  
       <sub>When the idle timeout is enabled, you'll see a warning notification 5 seconds before the server stops. Tap the notification to reset the idle timer and keep the server alive.</sub>
 
-   - **Turn off WiFi on idle timeout**: Save battery by disabling WiFi when server stops due to idle timeout
 3. Switch between local and cloud relay modes:
     - **Local mode**: Server listens on local network only
     - **Cloud relay**: Enable to use the cloud relay for remote access
@@ -146,7 +147,7 @@ The plugin exposes these resources:
 #### Library Resources
 | Resource URI             | Description                          |
 | ------------------------ | ------------------------------------ |
-| `library://books`        | List of all books in the library     |
+| `library://books`        | Books you have opened, with progress |
 | `library://collections`  | Book collections/shelves             |
 | `library://history`      | Reading history                      |
 | `library://books/{path}` | Metadata for a specific book by path |
