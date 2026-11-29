@@ -286,7 +286,7 @@ Offline memory is optional and off by default. Turn it on in **Settings → Netw
 - **Also save the pages around my place**: additionally the text of the page you are on, 2 pages before it and 10 after
 - **Off**: nothing is saved, and a copy saved earlier is deleted
 
-While you read with WiFi on, the reader updates the copy about once a minute, also while the MCP server is off. It also saves when you close the book, when the MCP server stops and when the reader goes to sleep. The reader asks before it starts sending, and again before it adds the page text. It never turns WiFi on by itself. If you read with WiFi off, the copy is updated the next time WiFi is on.
+While you read with WiFi on, the reader updates the copy about once a minute, also while the MCP server is off. It also saves a few seconds after you open a book, when you close it, when the MCP server stops, when you turn WiFi off in KOReader and when the reader goes to sleep. The reader asks before it starts sending, and again before it adds the page text. It never turns WiFi on by itself. If you read with WiFi off, the copy is updated the next time WiFi is on.
 
 When the reader is offline, the AI app gets answers from the copy for reading context, book metadata, the saved pages and search within them. Every such answer says that it comes from a saved copy, when it was saved and which pages it covers. Turning pages and adding highlights or notes need the reader itself. As soon as the reader is back online, answers come from the reader again.
 

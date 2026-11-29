@@ -28,6 +28,7 @@ local Snapshot = require("mcp_snapshot")
 local Memory = {
     -- Timing, in seconds
     SETTLE_DELAY = 20,       -- from the first change to the save (page flipping settles)
+    OPEN_DELAY = 3,          -- from opening a book to its first save
     PUSH_INTERVAL = 60,      -- least time between two saves while reading
     QUICK_INTERVAL = 16,     -- least time between two saves at all (the relay asks for 15)
     RETRY_INTERVAL = 300,    -- after a failed save
@@ -816,11 +817,20 @@ function Memory:onNetworkAvailable()
     end
 end
 
--- A book was opened
+-- A book was opened. Which book is open is the first thing an AI app asks,
+-- so this save doesn't wait for the reading pace: it goes out as soon as the
+-- relay takes another one.
 function Memory:onBookOpened()
     self.page_cache = nil
     self.waiting_for_network = false
+    if not self:isOn() then
+        return
+    end
+    -- The place in the book that was closed before, if it is still waiting
+    -- to be sent: the copy holds one book, and that is this one now
+    self.held = nil
     self:markChanged()
+    self:schedule(self.OPEN_DELAY, self.QUICK_INTERVAL, true)
 end
 
 -- The open book is closing: take the snapshot of where the user stopped

@@ -1916,6 +1916,12 @@ function MCP:onResume()
     MCPMemory:onNetworkAvailable()
 end
 
+-- WiFi is being turned off from KOReader (it is still up for a moment):
+-- save where the user is while that is possible
+function MCP:onNetworkDisconnecting()
+    MCPMemory:leave(shared_state.server_running)
+end
+
 function MCP:onCloseDocument()
     -- Offline memory: save where the user stopped
     MCPMemory:onBookClosing()
