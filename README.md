@@ -22,12 +22,12 @@ The Model Context Protocol (MCP) is an open standard that enables AI assistants 
 
 ### Why not just use the [KOAssistant plugin](https://github.com/zeeyado/koassistant.koplugin)?
 
-It's a great plugin and I recommend trying it out! I personally use _both_. 
+It's a great plugin and I recommend trying it out! I personally use _both_. They solve different problems:
 
-- KOAssistant uses an API and requires setting up access keys (not a problem, but a bit more technical setup)
-- It's very convenient for quick interaction _on-device_: e.g. translating or explaining selected text
-- It's not great for longer interactions that require _typing_ which is usually a _pain on e-readers_
-- While KOAssistant chats can be saved, they will not appear in your main AI assistant app's chat history (which _may_ be desired because of the memories that your AI assistant builds over time)
+- KOAssistant talks to an AI provider directly from the reader. It supports a long list of providers: most need an API key, but local models (e.g. Ollama) need none, and a ChatGPT plan can sign in with a one-time code instead of a key. A setup wizard walks you through it on first launch
+- It's excellent for _on-device_ reading help: translating or explaining selected text, AI dictionary lookups, an X-Ray of the book up to where you are, recaps, quizzes and more, with spoiler protection on by default
+- Longer conversations still mean _typing on the e-reader_, which is usually a _pain on e-ink_
+- KOAssistant saves chats on the device and can export them as Markdown (or keep a per-book notebook, e.g. in an Obsidian vault), but they don't become part of your main AI assistant app's chat history and memories (which _may_ be what you want)
 
 ### Where does KOReader MCP shine?
 
