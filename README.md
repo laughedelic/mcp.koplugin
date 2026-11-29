@@ -24,7 +24,7 @@ The Model Context Protocol (MCP) is an open standard that enables AI assistants 
 
 [KOAssistant](https://github.com/zeeyado/koassistant.koplugin) is a well-established AI plugin that runs on the reader itself, and it's very good at quick help while you read. KOReader MCP takes the opposite approach: instead of bringing an AI chat onto the e-reader, it brings your book into the AI app you already use.
 
-- **Have the conversation on a real keyboard.** The book stays on the e-reader, and you chat from your phone or computer. Long discussions don't mean typing on a slow e-ink screen
+- **Type comfortably, or just talk.** The book stays on the e-reader, and you chat from your phone or laptop, with a real keyboard or voice input. E-readers are built for reading, not writing, and long discussions don't have to mean typing on an e-ink screen
 - **Use the AI app and plan you already have.** Claude, ChatGPT, Gemini or any other MCP client. You add the reader as a connector and pair it once, with nothing else to set up on the reader
 - **Keep your reading chats with all your other chats.** History and memories live in your AI app, so it can connect today's chapter to last month's discussion, or to a different book entirely (if you want it to)
 - **Let the AI work with the book.** It reads the page, chapter or search results it needs, jumps to a page, and saves highlights and notes back to the reader
