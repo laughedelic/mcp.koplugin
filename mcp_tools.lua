@@ -358,6 +358,12 @@ function MCPTools:list()
         },
     })
 
+    -- The title also goes in the annotations, where some clients and
+    -- directories look for it (it was there before tools had a title)
+    for _, tool in ipairs(tools) do
+        tool.annotations.title = tool.title
+    end
+
     return tools
 end
 

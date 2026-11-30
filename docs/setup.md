@@ -9,6 +9,8 @@ Setup takes about five minutes: install the plugin, turn on the server, then add
 
 You need an e-reader (or phone or tablet) running [KOReader](https://koreader.rocks), Wi-Fi, and an AI app that can connect to a remote MCP server. Claude and Gemini are the two that have been tested.
 
+> **Just curious?** You can try it before installing anything on your reader. Add the connector to your AI app as in [step 3](#3-connect-your-ai-app), and on the sign-in page choose **Try it with a sample book**. Your AI app connects to a demo reader with *Alice's Adventures in Wonderland* open. When you're ready for your own reader, come back here, and [switch from the demo](#switching-from-the-demo) once it's set up.
+
 ## 1. Install the plugin
 
 ### From KOReader (recommended)
@@ -73,6 +75,10 @@ A pairing code proves that the person adding the connector is the one holding th
 - **Getting one.** With the server running, long-press **MCP server** in the Tools menu and choose **Connect an AI app**. The same item is under **Settings → Network → MCP server**.
 - **One code, one app.** Each code works once and expires after 10 minutes. For another app, or if the code ran out, tap **New code**.
 - **Seeing who's connected.** **Connected apps**, next to **Connect an AI app**, lists the apps you've paired. Tap one to disconnect it.
+
+### Switching from the demo
+
+If you tried the demo reader first, your AI app is still connected to it. Disconnect the connector in your AI app (in Claude: **Settings → Connectors**, then **Disconnect**), connect it again, and type in the pairing code from your reader this time.
 
 ## 4. Try it
 

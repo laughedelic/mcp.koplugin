@@ -1,6 +1,6 @@
 # Privacy policy
 
-_Last updated: 2026-11-28_
+_Last updated: 2026-11-30_
 
 This policy covers the KOReader MCP plugin and the public cloud relay at `https://mcp-relay.laughedelic.workers.dev`, which is run by the plugin's maintainer ([laughedelic](https://github.com/laughedelic)) on Cloudflare Workers. It applies when you connect an AI app (such as Claude or Gemini) to KOReader through that relay. In local network mode, nothing goes through the relay and this policy doesn't apply beyond the plugin itself.
 
@@ -26,6 +26,12 @@ When your e-reader is asleep or away, the relay answers your AI app itself: it s
 | A public encryption key for each connected AI app | To encrypt the offline memory copy for that app | Until you disconnect the app, or 90 days after the app last called |
 | The offline memory copy, encrypted (**only if you turn offline memory on**) | So connected AI apps can answer while your e-reader is offline | See below |
 | IP address of a failed pairing attempt, with a counter | To limit guessing of pairing codes | Counts for 10 minutes; deleted at the next cleanup after that |
+| IP address of a demo reader sign-in, with a counter | To limit use of the demo reader | Counts for 1 hour; deleted at the next cleanup after that |
+| AI app registrations and OAuth grants for the demo reader | So the app can use the demo | 30 days |
+
+## The demo reader
+
+The relay's sign-in page offers **Try it with a sample book**: a demo reader that the relay answers itself, with *Alice's Adventures in Wonderland* (public domain). It involves no e-reader. Page turns, highlights and notes made in it are kept only in the relay's memory while it runs and are never stored.
 
 ## Offline memory (optional, off by default)
 

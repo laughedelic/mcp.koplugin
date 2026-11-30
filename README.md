@@ -94,7 +94,7 @@ Check the **MCP server status** in the Tools menu for the MCP server address. Us
 
 1. Go to **Settings → Connectors → Add custom connector**, or just us this link: https://claude.ai/settings/connectors?modal=add-custom-connector.
 2. Enter the name (e.g., "KOReader") and the MCP server URL.
-3. When Claude opens the relay's sign-in page, open **MCP server → Connect an AI app** on the reader and enter the 6-digit code it shows.
+3. When Claude opens the relay's sign-in page, open **MCP server → Connect an AI app** on the reader and enter the 6-digit code it shows. (No reader set up yet? Choose **Try it with a sample book** to try a demo reader first. To switch to your own reader later, disconnect and reconnect the connector.)
 4. Open a new chat and in the ➕ menu you should see the new connector available. You can either add resources to the context, or ask it to use tools to fetch data from your book.
 
 #### Gemini
