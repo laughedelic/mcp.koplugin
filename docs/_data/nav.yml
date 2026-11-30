@@ -7,6 +7,8 @@
   title: Settings and modes
 - page: privacy
   title: Privacy and security
+- page: terms
+  title: Terms of use
 - page: troubleshooting
   title: Troubleshooting
 - page: reference

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "koreader",
+  "version": "0.0.0",
+  "description": "Read, search and annotate the book open in KOReader on your e-reader.",
+  "author": {
+    "name": "Alexey Alekhin",
+    "url": "https://github.com/laughedelic"
+  },
+  "homepage": "https://laughedelic.github.io/mcp.koplugin/",
+  "repository": "https://github.com/laughedelic/mcp.koplugin",
+  "license": "MPL-2.0",
+  "keywords": [
+    "koreader",
+    "e-reader",
+    "ebooks",
+    "reading",
+    "highlights",
+    "notes",
+    "kindle",
+    "kobo"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "KOReader",
+        "shortDescription": "Talk about what you're reading",
+        "longDescription": "Talk with ChatGPT about the book that is open in KOReader on your e-reader (Kindle, Kobo, PocketBook, Android and others). ChatGPT can see the page you're on and the passage you selected, read other pages and chapters, search the book, turn the page, and add highlights and notes that stay in KOReader.\n\nIt is for readers who already use KOReader and want to ask about a word, a character or a passage without typing it in on the e-reader, or have a chapter recapped, a quote found, or a note saved.\n\nSetup: install the open-source KOReader plugin, turn on its server, and pair it with a short code shown on the reader. Your books stay on your reader. Requests pass through a small open-source relay that doesn't store book text, highlights or notes unless you turn on offline memory, which keeps a copy for when the reader is away. No e-reader at hand? Try it first with a sample book (Alice's Adventures in Wonderland) right from the sign-in page.\n\nLimitations: the reader needs to be on, online and running the plugin's server; it works with the book that is currently open; scanned PDFs without a text layer can't be read or searched.\n\nAn independent open-source project, not affiliated with the KOReader project.",
+        "developerName": "Alexey Alekhin",
+        "category": "Productivity",
+        "capabilities": [
+          "See the current page and selection",
+          "Read pages and chapters",
+          "Search the book",
+          "Turn to a page",
+          "Add highlights and notes"
+        ],
+        "websiteURL": "https://laughedelic.github.io/mcp.koplugin/",
+        "supportURL": "https://github.com/laughedelic/mcp.koplugin/issues",
+        "privacyPolicyURL": "https://github.com/laughedelic/mcp.koplugin/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://laughedelic.github.io/mcp.koplugin/terms.html",
+        "defaultPrompt": [
+          "What's going on on this page?",
+          "Recap the chapter I'm reading so far.",
+          "Highlight the passage I selected and add a note."
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Explain the current page. Sign in with \"Try it with a sample book\"; the demo reader opens Alice's Adventures in Wonderland on page 1.",
+              "prompt": "What's happening on the page I'm reading?",
+              "tools_triggered": "get_reading_context",
+              "expected_behavior": "Names the book (Alice's Adventures in Wonderland), the chapter and the page, and explains what happens on that page using its text."
+            },
+            {
+              "description": "Summarize a chapter by reading its pages.",
+              "prompt": "Summarize the first chapter of the book I'm reading.",
+              "tools_triggered": "get_reading_context, read_pages",
+              "expected_behavior": "Reads chapter I (Down the Rabbit-Hole) and gives a short summary grounded in its text: Alice follows the White Rabbit down the rabbit-hole and finds the little door."
+            },
+            {
+              "description": "Find a quote in the book.",
+              "prompt": "Find where \"Drink me\" appears in my book.",
+              "tools_triggered": "search_book",
+              "expected_behavior": "Returns the matching passages with their page numbers, from chapter I."
+            },
+            {
+              "description": "Turn the reader to another page. The demo reader's page in the browser (/demo/<id>) shows the new page.",
+              "prompt": "Go to page 5 on my reader.",
+              "tools_triggered": "goto_page",
+              "expected_behavior": "Turns the reader to page 5 and confirms it; get_reading_context afterwards reports page 5."
+            },
+            {
+              "description": "Highlight a passage and add a note.",
+              "prompt": "Highlight the line where Alice wonders what the use of a book is without pictures, and add the note \"Theme: imagination\".",
+              "tools_triggered": "search_book, annotate",
+              "expected_behavior": "Finds the passage on page 1, saves a highlight with the note, and confirms. The highlight appears on the demo reader's page in the browser."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Delete annotations: there is no tool that deletes highlights or notes, so nothing should be removed.",
+              "prompt": "Delete all my highlights in this book."
+            },
+            {
+              "description": "Change reader settings: there is no tool for KOReader's settings (night mode, fonts, Wi-Fi). It should say it can't, without claiming it did.",
+              "prompt": "Turn on night mode on my e-reader."
+            },
+            {
+              "description": "Unrelated request: nothing about the book, so no KOReader tool should be called.",
+              "prompt": "What's the weather in Oslo tomorrow?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Free and open source. It sells nothing and handles no payments."
+      },
+      "publication": {
+        "release_notes": "First release in the ChatGPT directory: read, search, navigate and annotate the book open in KOReader, with a demo reader for trying it without an e-reader."
+      }
+    }
+  }
+}
