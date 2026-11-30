@@ -640,6 +640,13 @@ function MCPTools:getPageTextWithHighlights(page)
     local pageText = self.resources:extractPageText(page)
     if not pageText or pageText == "" then return nil end
 
+    return self:markHighlights(pageText, page)
+end
+
+-- Helper: Mark the highlights of a page in its text (see getPageTextWithHighlights).
+-- Separate from reading the text, which is the slow part: text read earlier
+-- can be marked again after a highlight or note changed.
+function MCPTools:markHighlights(pageText, page)
     local highlights = self:getHighlightsForPage(page)
     if #highlights == 0 then return pageText end
 
@@ -657,9 +664,11 @@ function MCPTools:getPageTextWithHighlights(page)
             else
                 replacement = "**" .. h.text .. "**"
             end
-            -- Simple string replacement (first occurrence)
+            -- Simple string replacement (first occurrence). The replacement
+            -- is given as a function, so a "%" in a highlight or note is
+            -- kept as it is.
             local escaped_text = h.text:gsub("([%%%^%$%(%)%.%[%]%*%+%-%?])", "%%%1")
-            pageText = pageText:gsub(escaped_text, replacement, 1)
+            pageText = pageText:gsub(escaped_text, function() return replacement end, 1)
         end
     end
 

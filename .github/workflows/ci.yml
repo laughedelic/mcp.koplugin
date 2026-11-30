@@ -22,6 +22,8 @@ jobs:
             luajit -b "$f" /dev/null || status=1
           done
           exit $status
+      - name: Build every menu and use the Offline memory choices (no KOReader needed)
+        run: luajit test/menu/menu.lua
       - name: Check that _meta.lua has a version
         run: grep -Eq 'version = "[0-9]+\.[0-9]+\.[0-9]+"' _meta.lua
       - name: ShellCheck scripts
