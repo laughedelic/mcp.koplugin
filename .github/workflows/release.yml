@@ -24,6 +24,7 @@ jobs:
           version=$(sed -n 's/.*version = "\([0-9][0-9.]*\)".*/\1/p' _meta.lua)
           [ -n "$version" ] || { echo "No version in _meta.lua" >&2; exit 1; }
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Refuse to release an existing tag
         env:
           GH_TOKEN: ${{ github.token }}
@@ -45,6 +46,14 @@ jobs:
           else
             gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
           fi
+      - name: Attach the ChatGPT directory package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          zip_path=$(scripts/build-chatgpt-plugin.sh "dist/koreader-chatgpt-plugin-$VERSION.zip")
+          gh release upload "$TAG" "$zip_path"
 
   mcp-registry:
     needs: release
