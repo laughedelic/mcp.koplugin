@@ -78,7 +78,9 @@ A pairing code proves that the person adding the connector is the one holding th
 
 ### Switching from the demo
 
-If you tried the demo reader first, your AI app is still connected to it. Disconnect the connector in your AI app (in Claude: **Settings → Connectors**, then **Disconnect**), connect it again, and type in the pairing code from your reader this time.
+If you tried the demo reader first, your AI app is still connected to it. On the demo reader's page, choose **Switch to my own reader**. The next time your AI app talks to KOReader, it asks you to sign in again: type in the pairing code from your reader.
+
+If your app doesn't ask, or you closed the demo page, disconnect the connector in your AI app (in Claude: **Settings → Connectors**, then **Disconnect**), connect it again, and type in the pairing code from your reader this time.
 
 ## 4. Try it
 
