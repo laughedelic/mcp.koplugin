@@ -56,7 +56,7 @@ The assistant can read from the copy, but turning pages and adding highlights or
 
 ### Remote mode (cloud relay)
 
-This is the default, and the mode to use with Claude, Gemini and other apps that connect from the cloud. Your reader keeps a connection open to the relay, and your AI app talks to the relay. It works from anywhere: the reader can be on your home Wi-Fi while you chat from your phone on mobile data.
+This is the default, and the mode to use with Claude, ChatGPT, Gemini and other apps that connect from the cloud. Your reader keeps a connection open to the relay, and your AI app talks to the relay. It works from anywhere: the reader can be on your home Wi-Fi while you chat from your phone on mobile data.
 
 See [Privacy and security](privacy.html) for what the relay does and doesn't see.
 
