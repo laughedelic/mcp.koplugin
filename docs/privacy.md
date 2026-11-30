@@ -14,6 +14,8 @@ The short version: your books stay on your reader. When you ask about one, the p
 
 In [local mode](settings.html#local-mode) there is no relay at all.
 
+**The demo reader** on the sign-in page (**Try it with a sample book**) is answered by the relay itself from a public-domain book. It keeps the page you're on and the highlights and notes your AI app adds there, so its page in your browser can show them, and forgets them after a day without use. To keep it from being overused, the relay counts demo sign-ins per IP address for an hour.
+
 The [privacy policy]({{ site.repo }}/blob/main/PRIVACY.md) has the full list of what the public relay stores, for how long, and how to have it deleted.
 
 ## How the relay keeps others out

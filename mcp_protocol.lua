@@ -69,6 +69,9 @@ local MCP_NAME_SOURCE = {
 
 local INSTRUCTIONS = "Access to the book the user is reading in KOReader on their e-reader. "
     .. "Start with get_reading_context to see the current book, page and selection. "
+    .. "When the user asks about \"this page\", \"this passage\", \"what I selected\", \"my book\", "
+    .. "or a quote, word or character without saying where it is from, they most likely mean "
+    .. "what is open in KOReader: check get_reading_context before answering. "
     .. "A result that starts with [Reader offline] means the e-reader is asleep or away: tell the user, "
     .. "and if it says the answer comes from a saved copy, say that it may be out of date."
 

@@ -1,13 +1,15 @@
 ---
 title: Set up
-description: Install the KOReader MCP plugin, turn on the server and connect Claude or Gemini.
+description: Install the KOReader MCP plugin, turn on the server and connect Claude, ChatGPT or Gemini.
 devices: true
 ---
 
 Setup takes about five minutes: install the plugin, turn on the server, then add the reader to your AI app.
 {: .lede}
 
-You need an e-reader (or phone or tablet) running [KOReader](https://koreader.rocks), Wi-Fi, and an AI app that can connect to a remote MCP server. Claude and Gemini are the two that have been tested.
+You need an e-reader (or phone or tablet) running [KOReader](https://koreader.rocks), Wi-Fi, and an AI app that can connect to a remote MCP server. Claude, ChatGPT and Gemini have been tested.
+
+> **Just curious?** You can try it before installing anything on your reader. Add the connector to your AI app as in [step 3](#3-connect-your-ai-app), and on the sign-in page choose **Try it with a sample book**. Your AI app connects to a demo reader with *Alice's Adventures in Wonderland* open, and the reader opens in a new browser tab, so you can watch it turn pages and show highlights while you chat. When you're ready for your own reader, come back here, and [switch from the demo](#switching-from-the-demo) once it's set up.
 
 ## 1. Install the plugin
 
@@ -53,6 +55,13 @@ It goes the same way in every app:
 
 Once added, the connector works in Claude on the web, desktop and mobile.
 
+### ChatGPT
+
+1. Open **Plugins** (in the sidebar, or in Settings), then **Add → Add custom MCP server**.
+2. Name it "KOReader", paste the server address as the connection, accept the warning and choose **Create as a plugin**.
+3. On the relay's sign-in page, type in the [pairing code](#pairing-codes) from your reader.
+4. In a chat, pick KOReader from the **+** menu or mention it with **@**, and ask about the book you're reading.
+
 ### Gemini
 
 1. In the Gemini app, open **Settings → Developer mode → Create new** (app).
@@ -74,10 +83,16 @@ A pairing code proves that the person adding the connector is the one holding th
 - **One code, one app.** Each code works once and expires after 10 minutes. For another app, or if the code ran out, tap **New code**.
 - **Seeing who's connected.** **Connected apps**, next to **Connect an AI app**, lists the apps you've paired. Tap one to disconnect it.
 
+### Switching from the demo
+
+If you tried the demo reader first, your AI app is still connected to it. On the demo reader's page, choose **Switch to my own reader**. The next time your AI app talks to KOReader, it asks you to sign in again: type in the pairing code from your reader.
+
+If your app doesn't ask, or you closed the demo page, disconnect the connector in your AI app (in Claude: **Settings → Connectors**, then **Disconnect**), connect it again, and type in the pairing code from your reader this time.
+
 ## 4. Try it
 
 Open a book on the reader, then ask your AI app:
 
-> What am I reading right now?
+> What am I reading in KOReader right now?
 
 If the answer names your book and where you are in it, everything works. Continue with [Using it](using.html). If not, see [Troubleshooting](troubleshooting.html).
