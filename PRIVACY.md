@@ -28,10 +28,11 @@ When your e-reader is asleep or away, the relay answers your AI app itself: it s
 | IP address of a failed pairing attempt, with a counter | To limit guessing of pairing codes | Counts for 10 minutes; deleted at the next cleanup after that |
 | IP address of a demo reader sign-in, with a counter | To limit use of the demo reader | Counts for 1 hour; deleted at the next cleanup after that |
 | AI app registrations and OAuth grants for the demo reader | So the app can use the demo | 30 days |
+| The demo reader's page and the highlights and notes added to it | To show them on the demo reader's page | 1 day after its last use |
 
 ## The demo reader
 
-The relay's sign-in page offers **Try it with a sample book**: a demo reader that the relay answers itself, with *Alice's Adventures in Wonderland* (public domain). It involves no e-reader. Page turns, highlights and notes made in it are kept only in the relay's memory while it runs and are never stored.
+The relay's sign-in page offers **Try it with a sample book**: a demo reader that the relay answers itself, with *Alice's Adventures in Wonderland* (public domain). It involves no e-reader. The relay keeps the demo's current page and the highlights and notes your AI app adds to it, so the demo reader's page in your browser can show them. Anyone with that page's link can see them. They are deleted after a day without use.
 
 ## Offline memory (optional, off by default)
 
