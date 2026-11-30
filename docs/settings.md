@@ -10,6 +10,16 @@ description: The MCP server's settings in KOReader, and the difference between c
 
 Long-press any item in a KOReader menu to read its help text.
 
+## Gestures and ZenOS
+
+The plugin adds two actions you can put on a gesture (**Settings → Taps and gestures → Gesture manager**, under **General**): **Toggle MCP server** and **MCP server details**.
+
+With [ZenOS](https://github.com/xZenLabs/zen-os):
+
+- With Zen Mode on, the menus above are under **Zen Settings → KOReader**.
+- You can put **Toggle MCP server** on a Controls, Launcher or Navbar button with **Add → Action → General**. The button doesn't show whether the server is on.
+- The **MCP server** status bar item (**Zen Settings → Interface → Status bar**) shows `MCP ☁` when connected through the relay, `MCP …` while connecting and `MCP` in local mode. It's hidden while the server is stopped.
+
 ## Settings
 
 <div class="table-scroll" markdown="1">
