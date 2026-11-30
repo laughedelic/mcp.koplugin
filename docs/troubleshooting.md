@@ -14,6 +14,12 @@ Check the reader, in this order:
 
 Then ask again. There is no need to reconnect the app.
 
+If you often want to talk about a book while the reader is asleep or in another room, turn on [offline memory](settings.html#offline-memory).
+
+## The assistant says it is answering from a saved copy
+
+The reader couldn't be reached, and [offline memory](settings.html#offline-memory) is on. The answer comes from the copy the reader saved last, so it may be behind where you are now, and it only covers the pages around your place at that time. Wake the reader and start the MCP server to get live answers. Turning pages and adding highlights or notes always need the reader.
+
 ## The server won't start, or stays on "connecting"
 
 - **"Network not available"**: connect to Wi-Fi first.

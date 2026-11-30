@@ -4,10 +4,10 @@ description: What you can ask your AI app about the book open in KOReader.
 devices: true
 ---
 
-Once your AI app is connected, talk to it the way you would talk to a friend who has the same book open at the same page.
+Once your AI app is connected, talk to it the way you would talk to a friend who has the same book open at the same page. Type on your phone or computer, or use your AI app's voice input and just say it.
 {: .lede}
 
-> **Keep the reader awake.** The assistant talks to KOReader live. The reader needs to be on, connected to Wi-Fi, with the MCP server running and a book open.
+> **Keep the reader awake.** The assistant talks to KOReader live. The reader needs to be on, connected to Wi-Fi, with the MCP server running and a book open. If it isn't, the assistant is told that the reader is offline. With [offline memory](settings.html#offline-memory) turned on, it can still answer from a saved copy of where you were.
 
 ## Things to ask
 

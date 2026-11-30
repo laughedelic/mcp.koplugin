@@ -20,22 +20,18 @@ The Model Context Protocol (MCP) is an open standard that enables AI assistants 
 - **Local Network Protection**: Requests from web pages on other sites are rejected (Origin validation against DNS rebinding)
 - **Cloud Relay**: Access your e-reader from anywhere via a cloud relay
 
-### Why not just use the [KOAssistant plugin](https://github.com/zeeyado/koassistant.koplugin)?
+### How is this different from KOAssistant?
 
-It's a great plugin and I recommend trying it out! I personally use _both_. 
+[KOAssistant](https://github.com/zeeyado/koassistant.koplugin) is a well-established AI plugin that runs on the reader itself, and it's very good at quick help while you read. KOReader MCP takes the opposite approach: instead of bringing an AI chat onto the e-reader, it brings your book into the AI app you already use.
 
-- KOAssistant uses an API and requires setting up access keys (not a problem, but a bit more technical setup)
-- It's very convenient for quick interaction _on-device_: e.g. translating or explaining selected text
-- It's not great for longer interactions that require _typing_ which is usually a _pain on e-readers_
-- While KOAssistant chats can be saved, they will not appear in your main AI assistant app's chat history (which _may_ be desired because of the memories that your AI assistant builds over time)
+- **Type comfortably, or just talk.** The book stays on the e-reader, and you chat from your phone or laptop, with a real keyboard or voice input. E-readers are built for reading, not writing, and long discussions don't have to mean typing on an e-ink screen
+- **Use the AI app and plan you already have.** Claude, ChatGPT, Gemini or any other MCP client. You add the reader as a connector and pair it once, with nothing else to set up on the reader
+- **Keep your reading chats with all your other chats.** History and memories live in your AI app, so it can connect today's chapter to last month's discussion, or to a different book entirely (if you want it to)
+- **Let the AI work with the book.** It reads the page, chapter or search results it needs, jumps to a page, and saves highlights and notes back to the reader
 
-### Where does KOReader MCP shine?
+This is especially handy when studying or reading on complex topics (research, philosophy, technical books), where you want to discuss ideas and think out loud.
 
-- You are reading a book and want to have a full conversation about it with your AI assistant (e.g., Claude, ChatGPT, DeepSeek or even local LLMs)
-- It can be especially useful when studying or reading on complex topics (research, philosophy, technical books), where you want to discuss ideas and brainstorm
-- You can open a chat on your phone or computer, and talk to the AI about your current reading context without finicky interactions on the slow e-reader screen
-- The chat _history_ and _memories_ are stored in your AI assistant app, keeping everything in one place and allowing for richer interactions over time (e.g. making connections between conversations or even different books)
-  - Note: this is optional and is totally up to you how you want to use it
+The two plugins work well side by side. I use both: KOAssistant for quick lookups and translations on the device, KOReader MCP for longer conversations about what I'm reading.
 
 ## Installation
 
@@ -81,6 +77,7 @@ It finds KOReader's folder on Kobo, Kindle, Android and PocketBook, or takes the
    - **Idle timeout**: Set inactivity period before auto-stopping the server.  
       <sub>When the idle timeout is enabled, you'll see a warning notification 5 seconds before the server stops. Tap the notification to reset the idle timer and keep the server alive.</sub>
 
+   - **Offline memory** (remote mode, off by default): Let connected AI apps keep answering from a saved copy while the reader is asleep or away. See [Offline memory](#offline-memory)
 3. Switch between local and cloud relay modes:
     - **Local mode**: Server listens on local network only
     - **Cloud relay**: Enable to use the cloud relay for remote access
@@ -272,7 +269,7 @@ The relay uses OAuth 2.1 Authorization Code flow with PKCE, so MCP clients that 
 > With an older or self-hosted relay that doesn't support pairing codes, the plugin shows a device ID and a permanent 6-digit passcode instead, which you enter on the sign-in page.
 
 > [!IMPORTANT]
-> The relay is just a bridge forwarding requests between your e-reader and AI clients. It does not store book content, highlights or notes; it keeps only what it needs to route and authorize requests (see the [privacy policy](PRIVACY.md)).
+> The relay is just a bridge forwarding requests between your e-reader and AI clients. Unless you turn on [offline memory](#offline-memory), it does not store book content, highlights or notes; it keeps only what it needs to route and authorize requests (see the [privacy policy](PRIVACY.md)).
 
 The relay implementation is open source: [koreader-mcp-cloud-relay](https://github.com/laughedelic/koreader-mcp-cloud-relay). You can deploy your own instance for full control. By default, plugin uses the relay I deployed for myself. I'll be sharing it as long as it's within the free tier limits.
 
@@ -284,9 +281,30 @@ The relay implementation is open source: [koreader-mcp-cloud-relay](https://gith
 - **Short-lived tokens**: Access tokens expire in 1 hour
 - **Audience validation**: Tokens are bound to your specific device
 - All traffic is encrypted (HTTPS), and the plugin verifies the relay's certificate and host name before sending its credentials. If your e-reader's clock is far off, the check fails; fix the date and time. For a development relay with a self-signed certificate, set `mcp_relay_tls_verify = false` in KOReader's `settings.reader.lua`
-- The relay doesn't store any book content, only forwards authenticated requests
+- The relay doesn't store any book content, only forwards authenticated requests. The one exception is the encrypted copy you can opt into with [offline memory](#offline-memory)
 - **Device secret** (needs an up-to-date relay): Your e-reader also generates a random secret that authenticates its connection to the relay, so knowing your device ID is not enough to receive your requests. The relay never forwards your AI client's access token to the e-reader. An older self-hosted relay ignores the secret, lets anyone who knows the device ID poll, and forwards the client's `Authorization` header, so the plugin shows a warning when the relay doesn't confirm the secret
 - You can reset your device ID anytime from the settings menu
+
+#### When the reader is offline
+
+E-readers sleep, turn WiFi off and stop the MCP server to save battery, so the reader is often away when you ask your AI app something. The relay then answers for it: the app keeps its tools and is told that the reader is offline and when it was last connected, instead of getting an error. Nothing from your books is involved in that answer.
+
+#### Offline memory
+
+Offline memory is optional and off by default. Turn it on in **Settings → Network → MCP server → Offline memory**, and your reader keeps a copy of what you are reading on the relay, so connected AI apps can still discuss it while the reader is asleep or away.
+
+- **Save my place, highlights and notes**: the book's title and author, where you are, the table of contents, and your highlights and notes
+- **Also save the pages around my place**: additionally the text of the page you are on, 2 pages before it and 10 after
+- **Off**: nothing is saved, and a copy saved earlier is deleted
+
+While you read with WiFi on, the reader updates the copy about once a minute, also while the MCP server is off. It also saves a few seconds after you open a book, when you close it, when the MCP server stops, when you turn WiFi off in KOReader and when the reader goes to sleep. The reader asks before it starts sending, and again before it adds the page text. It never turns WiFi on by itself. If you read with WiFi off, the copy is updated the next time WiFi is on.
+
+When the reader is offline, the AI app gets answers from the copy for reading context, book metadata, the saved pages and search within them. Every such answer says that it comes from a saved copy, when it was saved and which pages it covers. Turning pages and adding highlights or notes need the reader itself. As soon as the reader is back online, answers come from the reader again.
+
+The relay stores the copy encrypted, so that opening it takes one of your connected AI apps, and deletes it 30 days after its last update (you can choose 1 or 7 days). An app you connect later can read the copy from the next save on. The [privacy policy](PRIVACY.md) has the details.
+
+> [!NOTE]
+> Offline memory needs a relay that supports it. The menu entry only shows up when the relay offers it.
 
 #### Privacy
 

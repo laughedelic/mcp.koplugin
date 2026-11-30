@@ -9,7 +9,7 @@ The short version: your books stay on your reader. When you ask about one, the p
 ## Who sees what
 
 - **Your reader** holds the books, highlights and notes. The plugin only answers requests while the MCP server is on.
-- **The relay** passes requests and answers between your AI app and your reader. It doesn't store book text, highlights or notes. It does keep what it needs to route and authorize requests: your reader's device ID, hashed sign-in secrets, and which apps you've connected.
+- **The relay** passes requests and answers between your AI app and your reader. It doesn't store book text, highlights or notes, unless you turn on [offline memory](#offline-memory). It does keep what it needs to route and authorize requests: your reader's device ID, hashed sign-in secrets, which apps you've connected, and the plugin's list of tools, so it can tell your AI app that the reader is offline.
 - **Your AI app** receives whatever it asked the reader for (the current page, search results, your highlights and so on) and handles it under its own privacy policy.
 
 In [local mode](settings.html#local-mode) there is no relay at all.
@@ -23,6 +23,15 @@ The [privacy policy]({{ site.repo }}/blob/main/PRIVACY.md) has the full list of 
 - The reader proves who it is with a secret it generates itself and sends to the relay over the encrypted connection, so knowing your device ID isn't enough to receive your requests.
 - The relay keeps only hashes of that secret and of pairing codes, not the values themselves.
 - All traffic is encrypted, and the plugin checks the relay's certificate before sending anything. If your reader's date is far off, this check fails. Set the date and time and try again.
+
+## Offline memory
+
+[Offline memory](settings.html#offline-memory) is optional and off by default. If you turn it on, your reader sends the relay a copy of what you're reading (your place, the table of contents, your highlights and notes, and, if you choose, the text of a few pages around your place), so your AI app can still answer while the reader is asleep or away. The copy never includes the book's file name.
+
+- The relay encrypts the copy as soon as it arrives. The key that opens it exists only inside the sign-in of each AI app you connected, and the relay can use it only while that app presents its valid access token. A copy of the relay's storage alone can't be read.
+- The copy is readable inside the relay's program at two moments: when it arrives from your reader, and when one of your connected apps asks about your book while the reader is offline. It is not logged and not used for anything else.
+- Only your reader can save, replace or delete the copy. Only apps you connected get answers from it.
+- It is deleted when you set offline memory to **Off**, when you stop saving pages (a copy without page text takes its place), when you reset the device ID, when you disconnect the last app that could open it, and 30 days after its last update at the latest (you can choose 1 or 7 days).
 
 ## Disconnecting apps
 
