@@ -110,7 +110,7 @@ Check the **MCP server status** in the Tools menu for the MCP server address. Us
 
 Once connected, you can ask your AI assistant questions like:
 
-- "What is this book about?"
+- "What is the book I'm reading in KOReader about?"
 - "Summarize the current chapter"
 - "What does the quote on this page mean?"
 - "Search for other mentions of [character/topic] on this page and explain their significance"

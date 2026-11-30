@@ -11,7 +11,9 @@ Once your AI app is connected, talk to it the way you would talk to a friend who
 
 ## Things to ask
 
-- "What is this book about?"
+> **Start with KOReader in the first message.** On its own, "what does this mean?" could be about anything, and the assistant may answer without looking at your reader. Name it once at the start, such as "In KOReader, what does this passage mean?", or pick one of the [ready-made prompts](#ready-made-prompts). After that, the assistant knows where to look.
+
+- "What is the book I'm reading in KOReader about?"
 - "Summarize the chapter so far, without spoilers."
 - "Who is this character again?"
 - "What does the last paragraph on this page mean?"

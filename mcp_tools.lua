@@ -188,7 +188,7 @@ function MCPTools:list()
         name = "get_reading_context",
         title = "Get reading context",
         description =
-        "Get the current reading context including book metadata, current chapter, page text, and selection (if any). This is the primary way to understand what the user is currently reading.",
+        "Get what the user is reading in KOReader right now: the book, chapter and page open on their e-reader, the page text, and the passage they selected (if any). This is the primary way to understand what the user is currently reading, and what they mean by \"this page\", \"this passage\", \"what I selected\" or a quote without a source.",
         inputSchema = {
             type = "object",
             properties = {

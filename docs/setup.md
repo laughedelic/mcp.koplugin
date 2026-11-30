@@ -84,6 +84,6 @@ If you tried the demo reader first, your AI app is still connected to it. Discon
 
 Open a book on the reader, then ask your AI app:
 
-> What am I reading right now?
+> What am I reading in KOReader right now?
 
 If the answer names your book and where you are in it, everything works. Continue with [Using it](using.html). If not, see [Troubleshooting](troubleshooting.html).
