@@ -74,7 +74,7 @@ end
 local function periodTotals(conn, since)
     local row = scalar(conn,
         "SELECT sum(duration), count(DISTINCT id_book || ':' || page), count(DISTINCT id_book) " ..
-        "FROM page_stat_data WHERE start_time >= ?", since)
+        "FROM page_stat WHERE start_time >= ?", since)
     return {
         seconds = tonumber(row and row[1]) or 0,
         pages = tonumber(row and row[2]) or 0,
@@ -82,18 +82,45 @@ local function periodTotals(conn, since)
     }
 end
 
--- Current streak of consecutive days with reading (today may still be empty)
-local function streak(conn, now)
+-- Reading time by local day, weekday and hour, in one pass over the whole
+-- history: the streak and the habits need nothing more, and every full scan
+-- adds up on a slow e-reader with a few years of statistics
+local function readingCalendar(conn)
+    local LOCAL = "start_time, 'unixepoch', 'localtime'"
     local stmt = conn:prepare(
-        "SELECT DISTINCT strftime('%Y-%m-%d', start_time, 'unixepoch', 'localtime') AS d " ..
-        "FROM page_stat_data ORDER BY d DESC")
-    local days = {}
+        "SELECT strftime('%Y-%m-%d', " .. LOCAL .. ") AS d, strftime('%w', " .. LOCAL .. "), " ..
+        "strftime('%H', " .. LOCAL .. ") AS h, sum(duration) FROM page_stat_data GROUP BY d, h")
+    local cal = { days = {}, weekdays = {}, hours = {}, active_days = 0 }
     local row = stmt:step()
     while row do
-        days[tostring(row[1])] = true
+        local d, w, h = tostring(row[1]), tonumber(row[2]), tonumber(row[3])
+        local seconds = tonumber(row[4]) or 0
+        if not cal.days[d] then
+            cal.active_days = cal.active_days + 1
+        end
+        cal.days[d] = (cal.days[d] or 0) + seconds
+        cal.weekdays[w] = (cal.weekdays[w] or 0) + seconds
+        cal.hours[h] = (cal.hours[h] or 0) + seconds
         row = stmt:step()
     end
     stmt:close()
+    return cal
+end
+
+-- The key with the largest value (the smallest key on a tie, so the answer
+-- doesn't depend on table order)
+local function largest(t)
+    local best_key, best
+    for k, v in pairs(t) do
+        if not best or v > best or (v == best and k < best_key) then
+            best_key, best = k, v
+        end
+    end
+    return best_key, best
+end
+
+-- Current streak of consecutive days with reading (today may still be empty)
+local function streak(days, now)
     local count = 0
     local t = dayStart(now)
     if not days[os.date("%Y-%m-%d", t)] then t = t - DAY end
@@ -190,16 +217,31 @@ function MCPStats:getReadingStats(days)
     local now = os.time()
     local today = dayStart(now)
 
+    -- The Statistics plugin keeps the pages read in this session in memory
+    -- and saves them only every 50 page turns, or on close or sleep. Save
+    -- them first, as KOReader's own statistics screens do, so today's
+    -- reading and the open book include the session in progress.
+    local stat = self.ui and self.ui.statistics
+    if stat and stat.insertDB and (not stat.isEnabled or stat:isEnabled()) then
+        local ok, e = pcall(stat.insertDB, stat)
+        if not ok then
+            logger.warn("MCP: could not save pending reading statistics:", e)
+        end
+    end
+
     local data, err = withDb(function(conn)
+        local cal = readingCalendar(conn)
         local out = {
             generated_at = now,
             today = periodTotals(conn, today),
             last_7_days = periodTotals(conn, today - 6 * DAY),
             last_30_days = periodTotals(conn, today - 29 * DAY),
-            streak_days = streak(conn, now),
+            streak_days = streak(cal.days, now),
         }
+        -- KOReader keeps each book's totals up to date (from the same view),
+        -- so adding them up avoids another scan of the whole history
         local all = scalar(conn,
-            "SELECT sum(duration), count(DISTINCT id_book || ':' || page), count(DISTINCT id_book) FROM page_stat_data")
+            "SELECT sum(total_read_time), sum(total_read_pages), count(*) FROM book WHERE total_read_time > 0")
         out.all_time = {
             seconds = tonumber(all and all[1]) or 0,
             pages = tonumber(all and all[2]) or 0,
@@ -209,7 +251,7 @@ function MCPStats:getReadingStats(days)
         local daily = {}
         local stmt = conn:prepare(
             "SELECT strftime('%Y-%m-%d', start_time, 'unixepoch', 'localtime') AS d, sum(duration), " ..
-            "count(DISTINCT id_book || ':' || page) FROM page_stat_data WHERE start_time >= ? " ..
+            "count(DISTINCT id_book || ':' || page) FROM page_stat WHERE start_time >= ? " ..
             "GROUP BY d ORDER BY d")
         stmt:bind(today - (days - 1) * DAY)
         local row = stmt:step()
@@ -222,7 +264,7 @@ function MCPStats:getReadingStats(days)
 
         local recent = {}
         local s2 = conn:prepare(
-            "SELECT b.title, b.authors, sum(p.duration), count(DISTINCT p.page) FROM page_stat_data p " ..
+            "SELECT b.title, b.authors, sum(p.duration), count(DISTINCT p.page) FROM page_stat p " ..
             "JOIN book b ON b.id = p.id_book WHERE p.start_time >= ? GROUP BY b.id ORDER BY sum(p.duration) DESC LIMIT 10")
         s2:bind(today - 29 * DAY)
         row = s2:step()
@@ -237,30 +279,20 @@ function MCPStats:getReadingStats(days)
         out.top_books_last_30_days = recent
 
         -- Habits: when and how much the user usually reads
-        local LOCAL = "'unixepoch', 'localtime'"
-        local active = scalar(conn,
-            "SELECT count(DISTINCT strftime('%Y-%m-%d', start_time, " .. LOCAL .. ")) FROM page_stat_data")
-        local active_days = tonumber(active and active[1]) or 0
+        local active_days = cal.active_days
         local habits = { active_days = active_days }
         if active_days > 0 then
             habits.avg_seconds_per_active_day = math.floor(out.all_time.seconds / active_days)
             habits.avg_pages_per_active_day = round(out.all_time.pages / active_days, 1)
         end
-        local best = scalar(conn,
-            "SELECT strftime('%Y-%m-%d', start_time, " .. LOCAL .. ") AS d, sum(duration) " ..
-            "FROM page_stat_data GROUP BY d ORDER BY sum(duration) DESC LIMIT 1")
-        if best and best[1] then
-            habits.longest_day = { date = tostring(best[1]), seconds = tonumber(best[2]) or 0 }
+        local best_day, best_seconds = largest(cal.days)
+        if best_day then
+            habits.longest_day = { date = best_day, seconds = best_seconds }
         end
         local WEEKDAYS = { [0] = "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" }
-        local wd = scalar(conn,
-            "SELECT strftime('%w', start_time, " .. LOCAL .. ") AS w, sum(duration) FROM page_stat_data " ..
-            "GROUP BY w ORDER BY sum(duration) DESC LIMIT 1")
-        if wd and wd[1] then habits.busiest_weekday = WEEKDAYS[tonumber(wd[1])] end
-        local hr = scalar(conn,
-            "SELECT strftime('%H', start_time, " .. LOCAL .. ") AS h, sum(duration) FROM page_stat_data " ..
-            "GROUP BY h ORDER BY sum(duration) DESC LIMIT 1")
-        if hr and hr[1] then habits.peak_hour = tonumber(hr[1]) end
+        local weekday = largest(cal.weekdays)
+        if weekday then habits.busiest_weekday = WEEKDAYS[weekday] end
+        habits.peak_hour = largest(cal.hours)
         out.habits = habits
 
         if self.ui and self.ui.document then
