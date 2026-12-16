@@ -53,6 +53,10 @@ Notes are plain text by default. KOReader 2026.07 and later also display notes w
 
 Ask to go somewhere ("take me to chapter 12", "go back to where we started today") and the reader jumps there.
 
+## Reading stats
+
+Ask about your habits and pace: "How much did I read this week?", "What's my reading streak?", "When will I finish this book at my current pace?" The answers come from KOReader's own Statistics plugin, so turn it on in KOReader to start recording. Your rating and reading status for the open book are included too, along with how many highlights and notes you've made and habits such as your busiest weekday and the hour you read most.
+
 {% include pair.html page="8" chat="you::Does the Cat come back? Take me there.|tool::Searched the book|tool::Turned to page 76|ai::Chapter 8, “The Queen’s Croquet-Ground”. Your reader is there now." %}
 
 ## Your other books

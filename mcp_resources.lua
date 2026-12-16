@@ -111,6 +111,13 @@ function MCPResources:addLibraryResources(resources)
     })
 
     table.insert(resources, {
+        uri = "library://stats",
+        name = "Reading Statistics",
+        description = "Reading time, pages, streak and per-day breakdown from KOReader's statistics",
+        mimeType = "application/json",
+    })
+
+    table.insert(resources, {
         uri = "library://history",
         name = "Reading History",
         description = "Recently read books ordered by last access time",
@@ -245,6 +252,8 @@ function MCPResources:readLibraryResource(path)
         return { self:getCollections() }
     elseif path == "history" then
         return { self:getReadingHistory() }
+    elseif path == "stats" then
+        return { self:getReadingStats() }
     end
 
     -- Book by path
@@ -658,6 +667,17 @@ function MCPResources:getLibraryBooks()
         uri = "library://books",
         mimeType = "application/json",
         text = rapidjson.encode({ books = books }) or "{}",
+    }
+end
+
+function MCPResources:getReadingStats()
+    local stats = require("mcp_stats"):new()
+    stats:setUI(self.ui)
+    local data, err = stats:getReadingStats(30)
+    return {
+        uri = "library://stats",
+        mimeType = "application/json",
+        text = rapidjson.encode(data or { error = err }) or "{}",
     }
 end
 
