@@ -51,6 +51,8 @@ local MCPRelay = {
     running = false,
     poll_scheduled = false,
     reconnect_scheduled = false,
+    reconnect_attempts = 0,      -- Failed attempts in a row, for the reconnect backoff
+    last_activity_at = 0,        -- When the relay last handed over a request or event
     consecutive_empty_polls = 0, -- Track empty polls for adaptive polling
 
     -- Request guards (prevent duplicate in-flight requests)
@@ -86,10 +88,16 @@ local MCPRelay = {
     -- Timing (tuned for battery/responsiveness balance)
     poll_interval_min = 0.5,    -- minimum seconds between polls (when active)
     poll_interval_max = 5,      -- maximum seconds between polls (when idle)
-    reconnect_delay = 5,        -- seconds before reconnect attempt
+    reconnect_delay = 5,        -- seconds before the first reconnect attempt
+    reconnect_delay_max = 30,   -- ceiling for the reconnect backoff (doubles after each failure); kept short
+                                -- because Wi-Fi can come back without KOReader saying so
     request_timeout = 35,       -- seconds to wait for HTTP response (> server's 30s poll timeout)
     connect_timeout = 10,       -- seconds to wait for connection
     socket_poll_interval = 0.1, -- seconds between socket readability checks
+    -- A long poll mostly waits for nothing: once no request has come in for
+    -- a while, check its socket less often. Each check wakes the CPU.
+    socket_poll_interval_idle = 0.5, -- seconds between checks of an idle long poll
+    active_window = 60,              -- seconds after a request during which checks stay fast
 }
 
 function MCPRelay:new(o)
@@ -638,6 +646,8 @@ end
 --   detached = true: the request belongs to no relay session, so it also runs
 --     (and keeps running) while the relay client is stopped
 --   timeout: seconds to wait for the response (default: request_timeout)
+--   long_poll = true: the answer may take as long as the relay's long poll;
+--     while waiting for it, the socket is checked less often when idle
 function MCPRelay:httpRequestAsync(request_url, method, body, callback, extra_headers, options)
     options = options or {}
     local UIManager = require("ui/uimanager")
@@ -839,8 +849,15 @@ function MCPRelay:httpRequestAsync(request_url, method, body, callback, extra_he
             end
         end
 
-        -- Schedule next poll
-        UIManager:scheduleIn(self.socket_poll_interval, poll_socket)
+        -- Schedule next poll. Connecting, sending and ordinary answers are
+        -- checked often; an idle long poll, which usually waits its whole
+        -- 30 s for nothing, less often.
+        local interval = self.socket_poll_interval
+        if options.long_poll and state.phase == "receiving"
+            and now - self.last_activity_at > self.active_window then
+            interval = math.max(interval, self.socket_poll_interval_idle)
+        end
+        UIManager:scheduleIn(interval, poll_socket)
     end
 
     -- Start polling
@@ -947,8 +964,8 @@ function MCPRelay:httpPost(request_url, body, callback, extra_headers)
 end
 
 -- HTTP GET helper
-function MCPRelay:httpGet(request_url, callback, extra_headers)
-    self:httpRequest(request_url, "GET", nil, callback, extra_headers)
+function MCPRelay:httpGet(request_url, callback, extra_headers, options)
+    self:httpRequest(request_url, "GET", nil, callback, extra_headers, options)
 end
 
 -- Standard headers for device requests
@@ -1147,6 +1164,7 @@ function MCPRelay:register(callback)
         self.token_endpoint = data.tokenEndpoint or (self.relay_url .. "/oauth/token")
         self.connected = true
         self.reconnect_scheduled = false -- Clear reconnect flag on successful connection
+        self.reconnect_attempts = 0
 
         logger.info("MCP Relay: Registered successfully in", string.format("%.2fs", elapsed), "- public URL:",
             self.public_url)
@@ -1361,7 +1379,7 @@ function MCPRelay:pollForRequests()
         -- Parse the request
         logger.info("MCP Relay: Poll received request in", string.format("%.2fs", poll_elapsed))
         self:handlePollResponse(response.body)
-    end, self:getDeviceHeaders())
+    end, self:getDeviceHeaders(), { long_poll = true })
 end
 
 -- Handle the poll response body
@@ -1379,8 +1397,12 @@ function MCPRelay:handlePollResponse(response_body)
 
     -- Handle the request
     if request_data.type == "request" and request_data.requestId then
+        -- More requests usually follow: keep checking the socket often
+        self.last_activity_at = socket.gettime()
         self:handleRelayedRequest(request_data)
     elseif request_data.type == "event" then
+        -- An app just signed in: its first requests are on their way
+        self.last_activity_at = socket.gettime()
         -- A notice from the relay (such as an AI app finishing sign-in); no reply expected
         logger.info("MCP Relay: Event", request_data.event)
         if self.onEvent then
@@ -1532,7 +1554,10 @@ function MCPRelay:handleDisconnect()
 end
 
 -- Schedule a reconnection attempt
-function MCPRelay:scheduleReconnect()
+-- @param delay seconds to wait; default: reconnect_delay, doubled after each
+--        failed attempt in a row up to reconnect_delay_max, so a reader left
+--        without network doesn't keep trying every few seconds
+function MCPRelay:scheduleReconnect(delay)
     if self.halted then
         logger.info("MCP Relay: Not reconnecting:", self.halted)
         return
@@ -1544,11 +1569,24 @@ function MCPRelay:scheduleReconnect()
         return
     end
 
-    logger.info("MCP Relay: Scheduling reconnect in", self.reconnect_delay, "seconds")
+    if not delay then
+        delay = math.min(
+            self.reconnect_delay * (2 ^ math.min(self.reconnect_attempts, 6)),
+            self.reconnect_delay_max
+        )
+    end
+    self.reconnect_attempts = self.reconnect_attempts + 1
+
+    logger.info("MCP Relay: Scheduling reconnect in", delay, "seconds")
     self.reconnect_scheduled = true
 
     local UIManager = require("ui/uimanager")
-    UIManager:scheduleIn(self.reconnect_delay, function()
+    local task
+    task = function()
+        if self._reconnect_task == task then
+            self._reconnect_task = nil
+        end
+
         if not self.running then
             self.reconnect_scheduled = false
             return
@@ -1570,7 +1608,34 @@ function MCPRelay:scheduleReconnect()
                 self:scheduleReconnect()
             end
         end)
-    end)
+    end
+    self._reconnect_task = task
+    UIManager:scheduleIn(delay, task)
+end
+
+-- Drop a reconnect attempt that is waiting for its turn
+function MCPRelay:cancelReconnect()
+    if self._reconnect_task then
+        local UIManager = require("ui/uimanager")
+        UIManager:unschedule(self._reconnect_task)
+        self._reconnect_task = nil
+    end
+    self.reconnect_scheduled = false
+end
+
+-- The network just came back: if a reconnect is waiting out its backoff,
+-- try now instead
+function MCPRelay:onNetworkAvailable()
+    if not self.running or self.connected or self.halted or self._registering then
+        return
+    end
+    if not self._reconnect_task then
+        return -- nothing is waiting (an attempt is under way, or none is needed)
+    end
+    logger.info("MCP Relay: Network is back, reconnecting now")
+    self:cancelReconnect()
+    self.reconnect_attempts = 0
+    self:scheduleReconnect(1)
 end
 
 -- Start the relay client
@@ -1587,7 +1652,10 @@ function MCPRelay:start()
     -- Reset all state flags
     self.consecutive_empty_polls = 0
     self.poll_scheduled = false
-    self.reconnect_scheduled = false
+    self:cancelReconnect()
+    self.reconnect_attempts = 0
+    -- A server that was just started is about to be used: check often at first
+    self.last_activity_at = socket.gettime()
     self._registering = false
     self._polling = false
     self._sending_response = false
@@ -1625,7 +1693,8 @@ function MCPRelay:stop()
 
     -- Reset all state flags
     self.poll_scheduled = false
-    self.reconnect_scheduled = false
+    self:cancelReconnect()
+    self.reconnect_attempts = 0
     self._registering = false
     self._polling = false
     self._sending_response = false
