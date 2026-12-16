@@ -15,13 +15,14 @@ For the curious, and for anyone connecting a client that isn't covered in [Set u
 | `get_reading_context` | Current book, chapter, page and selection | `extra_pages_before`, `extra_pages_after` (optional) |
 | `get_book_metadata` | Title, author, progress and statistics | None |
 | `read_pages` | Text of pages or a chapter | `pages` (such as `"5"` or `"10-15"`), `chapter` (index) |
+| `get_reading_stats` | Reading time and pages (today, 7 and 30 days, all time), streak, per-day breakdown, and for the open book its status, rating, pace and estimated time left. Works without an open book | `days` (optional, default 7, max 90) |
 | `search_book` | Full-text search in the book | `query`, `case_sensitive` (optional) |
 | `goto_page` | Turns the reader to a page | `page` |
 | `annotate` | Adds a highlight or note (EPUB, FB2, PDF, DjVu and more) | `note`, `note_format`, `text`, `start`, `end`, `if_note_exists` (all optional) |
 
 </div>
 
-Every tool carries MCP annotations. The first four are marked read-only. `goto_page` and `annotate` change something on the reader.
+Every tool carries MCP annotations. All but `goto_page` and `annotate` are marked read-only. `goto_page` and `annotate` change something on the reader.
 
 ## Resources
 
@@ -38,6 +39,7 @@ Every tool carries MCP annotations. The first four are marked read-only. `goto_p
 | `library://books` | The books you have opened on the reader, with how far you got |
 | `library://collections` | Collections |
 | `library://history` | The 20 books you opened most recently |
+| `library://stats` | Reading time, pages, streak and daily breakdown (needs KOReader's Statistics plugin) |
 | `library://books/{path}` | Metadata for one book |
 
 </div>

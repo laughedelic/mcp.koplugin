@@ -154,6 +154,7 @@ The plugin exposes these resources:
 | `library://books`        | Books you have opened, with progress |
 | `library://collections`  | Book collections/shelves             |
 | `library://history`      | Reading history                      |
+| `library://stats`        | Reading statistics                   |
 | `library://books/{path}` | Metadata for a specific book by path |
 
 ### Tools
@@ -165,6 +166,7 @@ The plugin provides these callable tools:
 | `get_reading_context` | Get current reading context (book, chapter, page, selection/highlight focus) | `extra_pages_before` (optional), `extra_pages_after` (optional)            |
 | `get_book_metadata`   | Get full book metadata (for clients without resource support)                | None                                                                       |
 | `read_pages`          | Read text from specific pages or chapters                                    | `pages` (e.g., "5" or "10-15"), `chapter` (index)                          |
+| `get_reading_stats`   | Reading time/pages (today, 7/30 days, all time), streak, pace, time left     | `days` (optional)                                                          |
 | `search_book`         | Search for text in the book                                                  | `query`, `case_sensitive` (optional)                                       |
 | `goto_page`           | Navigate to a specific page                                                  | `page`                                                                     |
 | `annotate`            | Add highlight or note to text (EPUB, FB2, PDF, DjVu...)                      | `note`, `note_format`, `text`, `start`, `end`, `if_note_exists` (all optional) |

@@ -347,6 +347,38 @@ def t_bad_tool_input(ctx):
     assert result.get("isError"), result
 
 
+def t_reading_stats(ctx):
+    names = {t["name"] for t in modern("tools/list")["result"]["tools"]}
+    assert "get_reading_stats" in names, names
+    # Read two pages, each longer than the Statistics plugin's 5 s minimum.
+    # KOReader keeps them in memory until it saves (every 50 page turns, or on
+    # close or sleep), and they must count anyway.
+    for i, page in enumerate((2, 3, 2)):
+        text, _ = call_tool("goto_page", {"page": page})
+        contains(text, f"Navigated to page {page}", "goto_page")
+        time.sleep(6 if i < 2 else 1)
+    text, res = call_tool("get_reading_stats", {"days": 3})
+    assert not res.get("isError"), text
+    stats = res["structuredContent"]
+    if os.environ.get("E2E_VERBOSE"):
+        print("\n".join("      " + line for line in text.splitlines()))
+    assert stats["today"]["seconds"] >= 10, ("today", stats["today"])
+    assert stats["today"]["pages"] >= 2, ("today", stats["today"])
+    assert stats["streak_days"] >= 1, stats["streak_days"]
+    book = stats["current_book"]
+    contains(book.get("title") or "", "Alice", "get_reading_stats current book")
+    assert book.get("total_read_seconds", 0) >= 10, book
+    notes = book.get("annotations") or {}
+    # Earlier tests left notes on highlights; a highlight with a note counts as a note
+    assert notes.get("notes", 0) >= 1, notes
+    contains(text, "Current book: ", "get_reading_stats text")
+    r = modern("resources/read", {"uri": "library://stats"})
+    assert "result" in r and r["result"]["contents"], r
+    data = json.loads(r["result"]["contents"][0].get("text") or "{}")
+    assert "error" not in data and data.get("today", {}).get("seconds", 0) >= 10, data
+    call_tool("goto_page", {"page": 1})
+
+
 def check_sidecar(book):
     """After quitting, the highlights must be in the book's sidecar file."""
     sdr = book.with_suffix(".sdr")
@@ -362,7 +394,7 @@ def check_sidecar(book):
 
 COMMON = [t_discover, t_legacy_initialize, t_bad_origin_rejected, t_tools_list, t_metadata, t_resources,
           t_reading_context, t_read_pages, t_search, t_goto_page, t_highlight, t_highlight_duplicate,
-          t_add_note, t_append_note, t_overwrite_needs_answer, t_new_note, t_bad_tool_input]
+          t_add_note, t_append_note, t_overwrite_needs_answer, t_new_note, t_reading_stats, t_bad_tool_input]
 SUITES = {
     "epub": COMMON + [t_positions_epub],
     "pdf": COMMON + [t_positions_pdf],

@@ -100,6 +100,8 @@ end
 
 function MCPTools:setUI(ui)
     self.ui = ui
+    self.stats = self.stats or require("mcp_stats"):new()
+    self.stats:setUI(ui)
 end
 
 function MCPTools:setResources(resources)
@@ -220,6 +222,29 @@ function MCPTools:list()
         inputSchema = {
             type = "object",
             properties = {},
+        },
+        annotations = {
+            readOnlyHint = true,
+            destructiveHint = false,
+            idempotentHint = true,
+            openWorldHint = false,
+        },
+    })
+
+    -- Reading statistics (works with or without an open book)
+    table.insert(tools, {
+        name = "get_reading_stats",
+        title = "Get reading stats",
+        description =
+        "Get the user's reading statistics from KOReader: time and pages read today, over the last 7 and 30 days and all time, the current reading streak, a per-day breakdown, the most-read books, habits (average per active day, longest day, busiest weekday, peak hour), and for the open book its status, rating, highlight/note counts, time spent, average seconds per page and estimated time left. Use it for questions about reading habits, pace or when the book will be finished.",
+        inputSchema = {
+            type = "object",
+            properties = {
+                days = {
+                    type = "number",
+                    description = "Days of per-day breakdown to include (default: 7, max: 90)",
+                },
+            },
         },
         annotations = {
             readOnlyHint = true,
@@ -370,6 +395,10 @@ end
 -- @param ctx table|nil: request context from the protocol layer
 --        ({ modern, clientCapabilities, inputResponses, state (verified requestState) })
 function MCPTools:call(name, arguments, ctx)
+    if name == "get_reading_stats" then
+        return self:getReadingStats(arguments)
+    end
+
     if not self.ui or not self.ui.document then
         return {
             content = {
@@ -513,6 +542,20 @@ function MCPTools:getReadingContext(args)
     }
 end
 
+function MCPTools:getReadingStats(args)
+    if not self.stats then
+        return { content = { { type = "text", text = "Error: reading statistics are not available" } }, isError = true }
+    end
+    local data, err = self.stats:getReadingStats(args and args.days)
+    if not data then
+        return { content = { { type = "text", text = "Error: " .. tostring(err) } }, isError = true }
+    end
+    return {
+        content = { { type = "text", text = self.stats:formatText(data) } },
+        structuredContent = data,
+    }
+end
+
 function MCPTools:getBookMetadata(args)
     -- Return full book metadata for clients that don't support resources
     if not self.ui or not self.ui.document then
@@ -544,6 +587,11 @@ function MCPTools:getBookMetadata(args)
     if doc_settings then
         metadata.percent_finished = doc_settings:readSetting("percent_finished") or 0
         metadata.current_page = doc_settings:readSetting("last_page") or self.ui:getCurrentPage()
+        local summary = doc_settings:readSetting("summary")
+        if summary then
+            metadata.status = summary.status
+            metadata.rating = summary.rating
+        end
     end
 
     -- Build text representation
@@ -564,6 +612,12 @@ function MCPTools:getBookMetadata(args)
     textResponse = textResponse .. "\nFormat: " .. (metadata.format or "unknown") .. "\n"
     textResponse = textResponse .. "Pages: " .. metadata.total_pages .. "\n"
     textResponse = textResponse .. "Progress: " .. math.floor((metadata.percent_finished or 0) * 100) .. "%\n"
+    if metadata.status then
+        textResponse = textResponse .. "Status: " .. metadata.status .. "\n"
+    end
+    if metadata.rating then
+        textResponse = textResponse .. "Rating: " .. metadata.rating .. "/5\n"
+    end
     textResponse = textResponse .. "\nResource: book://current/metadata\n"
 
     return {
