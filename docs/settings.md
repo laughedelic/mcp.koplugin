@@ -42,6 +42,16 @@ While you read with Wi-Fi on, the reader updates the copy about once a minute, a
 
 The assistant can read from the copy, but turning pages and adding highlights or notes still need the reader itself. See [Privacy and security](privacy.html#offline-memory) for how the copy is protected and when it is deleted.
 
+## Battery
+
+A running server keeps Wi-Fi in use and wakes the reader's processor regularly, so it uses more battery than reading with the server off. A few things keep that small:
+
+- The server stops when the reader goes to sleep. Start it again after waking the reader, or turn on **Start server automatically**.
+- In remote mode the reader waits on one open connection to the relay. While requests are coming in it checks that connection ten times a second. After a minute without a request it checks twice a second, so the first request after a quiet spell can take up to half a second longer.
+- If the relay can't be reached, for example because Wi-Fi is off, the reader tries again after 5 seconds and then waits longer after each failed try, up to once a minute. When KOReader reports that Wi-Fi is back, it tries right away. After a long break, reconnecting can therefore take up to a minute.
+
+To use less, set an **Idle timeout** so the server stops by itself when you stop chatting. It is off by default. Stopping the server leaves Wi-Fi as it is, so turn Wi-Fi off yourself if you don't need it.
+
 ## Modes
 
 ### Remote mode (cloud relay)

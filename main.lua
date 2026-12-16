@@ -1107,19 +1107,23 @@ function MCP:scheduleResourceCheck()
     end
 
     local check_interval = 1 -- Check every second
+    local idle_interval = 10 -- With no subscriptions, only look for one now and then
 
     shared_state.resource_check_task = function()
         if not shared_state.server_running then
             return
         end
 
-        -- Only check if there are subscriptions
+        -- Only check if there are subscriptions; without any there is
+        -- nothing to do, so don't wake the reader every second for it
+        local next_check = idle_interval
         if shared_state.resources and shared_state.resources:hasSubscriptions() then
             shared_state.resources:checkForChanges()
+            next_check = check_interval
         end
 
         -- Schedule next check
-        UIManager:scheduleIn(check_interval, shared_state.resource_check_task)
+        UIManager:scheduleIn(next_check, shared_state.resource_check_task)
     end
 
     UIManager:scheduleIn(check_interval, shared_state.resource_check_task)
@@ -1910,6 +1914,10 @@ end
 -- Offline memory: a chance to save what changed while the reader was offline
 function MCP:onNetworkConnected()
     MCPMemory:onNetworkAvailable()
+    -- A relay connection that is waiting to retry can do so right away
+    if shared_state.relay_running and shared_state.relay then
+        shared_state.relay:onNetworkAvailable()
+    end
 end
 
 function MCP:onResume()
