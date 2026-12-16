@@ -48,7 +48,7 @@ A running server keeps Wi-Fi in use and wakes the reader's processor regularly, 
 
 - The server stops when the reader goes to sleep. Start it again after waking the reader, or turn on **Start server automatically**.
 - In remote mode the reader waits on one open connection to the relay. While requests are coming in it checks that connection ten times a second. After a minute without a request it checks twice a second, so the first request after a quiet spell can take up to half a second longer.
-- If the relay can't be reached, for example because Wi-Fi is off, the reader tries again after 5 seconds and then waits longer after each failed try, up to once a minute. When KOReader reports that Wi-Fi is back, it tries right away. After a long break, reconnecting can therefore take up to a minute.
+- If the relay can't be reached, for example because Wi-Fi is off, the reader tries again after 5 seconds and then waits longer after each failed try, up to 30 seconds. When KOReader reports that Wi-Fi is back, it tries right away. If Wi-Fi comes back without KOReader noticing, reconnecting can take up to 30 seconds.
 
 To use less, set an **Idle timeout** so the server stops by itself when you stop chatting. It is off by default. Stopping the server leaves Wi-Fi as it is, so turn Wi-Fi off yourself if you don't need it.
 

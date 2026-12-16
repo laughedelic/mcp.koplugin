@@ -89,7 +89,8 @@ local MCPRelay = {
     poll_interval_min = 0.5,    -- minimum seconds between polls (when active)
     poll_interval_max = 5,      -- maximum seconds between polls (when idle)
     reconnect_delay = 5,        -- seconds before the first reconnect attempt
-    reconnect_delay_max = 60,   -- ceiling for the reconnect backoff (doubles after each failure)
+    reconnect_delay_max = 30,   -- ceiling for the reconnect backoff (doubles after each failure); kept short
+                                -- because Wi-Fi can come back without KOReader saying so
     request_timeout = 35,       -- seconds to wait for HTTP response (> server's 30s poll timeout)
     connect_timeout = 10,       -- seconds to wait for connection
     socket_poll_interval = 0.1, -- seconds between socket readability checks
