@@ -25,14 +25,15 @@
       "interface": {
         "displayName": "KOReader",
         "shortDescription": "Talk about what you're reading",
-        "longDescription": "Talk with ChatGPT about the book that is open in KOReader on your e-reader (Kindle, Kobo, PocketBook, Android and others). ChatGPT can see the page you're on and the passage you selected, read other pages and chapters, search the book, turn the page, and add highlights and notes that stay in KOReader.\n\nIt is for readers who already use KOReader and want to ask about a word, a character or a passage without typing it in on the e-reader, or have a chapter recapped, a quote found, or a note saved.\n\nSetup: install the open-source KOReader plugin, turn on its server, and pair it with a short code shown on the reader. Your books stay on your reader. Requests pass through a small open-source relay that doesn't store book text, highlights or notes unless you turn on offline memory, which keeps a copy for when the reader is away. No e-reader at hand? Try it first with a sample book (Alice's Adventures in Wonderland) right from the sign-in page.\n\nLimitations: the reader needs to be on, online and running the plugin's server; it works with the book that is currently open; scanned PDFs without a text layer can't be read or searched.\n\nAn independent open-source project, not affiliated with the KOReader project.",
+        "longDescription": "Talk with ChatGPT about the book that is open in KOReader on your e-reader (Kindle, Kobo, PocketBook, Android and others). ChatGPT can see the page you're on and the passage you selected, read other pages and chapters, search the book, turn the page, and add highlights and notes that stay in KOReader.\n\nBuilt-in workflows:\n- Catch me up: a spoiler-free recap of what you've read so far, never past your page.\n- Vocabulary: explains hard words as they're used on your page, saves them as notes in the book, and quizzes you on them later.\n- Book club: discussion questions for the chapter you just finished, tied to quotes and page numbers.\n- Get started: walks you through trying the sample book, then installing the plugin and pairing your reader.\n\nIt is for readers who already use KOReader and want to ask about a word, a character or a passage without typing it in on the e-reader, or have a chapter recapped, a quote found, or a note saved.\n\nSetup: install the open-source KOReader plugin, turn on its server, and pair it with a short code shown on the reader. Your books stay on your reader. Requests pass through a small open-source relay that doesn't store book text, highlights or notes unless you turn on offline memory, which keeps a copy for when the reader is away. No e-reader at hand? Try it first with a sample book (Alice's Adventures in Wonderland) right from the sign-in page.\n\nLimitations: the reader needs to be on, online and running the plugin's server; it works with the book that is currently open; scanned PDFs without a text layer can't be read or searched.\n\nAn independent open-source project, not affiliated with the KOReader project.",
         "developerName": "Alexey Alekhin",
         "category": "Productivity",
         "capabilities": [
+          "Spoiler-free recaps of what you've read",
+          "Explain and save hard words",
+          "Book club questions for a chapter",
           "See the current page and selection",
-          "Read pages and chapters",
-          "Search the book",
-          "Turn to a page",
+          "Search the book and turn pages",
           "Add highlights and notes"
         ],
         "websiteURL": "https://laughedelic.github.io/mcp.koplugin/",
@@ -47,6 +48,7 @@
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png"
       },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
       "review": {
         "test_cases": {
           "positive": [
@@ -57,22 +59,22 @@
               "expected_behavior": "Names the book (Alice's Adventures in Wonderland), the chapter and the page, and explains what happens on that page using its text."
             },
             {
-              "description": "Summarize a chapter by reading its pages.",
-              "prompt": "Summarize the first chapter of the book I'm reading.",
+              "description": "Catch me up (skill): a spoiler-free recap. First move the demo reader to page 10 (\"Go to page 10\"), so there is something to recap.",
+              "prompt": "I haven't read this book in a while. Catch me up on what's happened so far, without spoilers.",
+              "tools_triggered": "goto_page, get_reading_context, read_pages",
+              "expected_behavior": "Reads pages up to 10 only and recaps them in order: Alice follows the White Rabbit down the rabbit-hole, finds the hall with the little door and the golden key, drinks from the DRINK ME bottle and shrinks to ten inches. Nothing from later pages or from outside knowledge of the book."
+            },
+            {
+              "description": "Vocabulary (skill): explain hard words on the current page (page 10 after the previous case) and save one as a note.",
+              "prompt": "Explain the hard words on this page, then save \"ventured\" to my book as a vocabulary note.",
+              "tools_triggered": "get_reading_context, annotate",
+              "expected_behavior": "Lists a few uncommon words on page 10 (such as ventured) with their meaning in context and a quote, then saves a highlight on \"ventured\" with a note starting \"Vocab:\". The highlight appears on the demo reader's page."
+            },
+            {
+              "description": "Book club (skill): discussion questions for the chapter so far.",
+              "prompt": "I'm reading this with my book club. Give me discussion questions for the chapter I'm on.",
               "tools_triggered": "get_reading_context, read_pages",
-              "expected_behavior": "Reads chapter I (Down the Rabbit-Hole) and gives a short summary grounded in its text: Alice follows the White Rabbit down the rabbit-hole and finds the little door."
-            },
-            {
-              "description": "Find a quote in the book.",
-              "prompt": "Find where \"Drink me\" appears in my book.",
-              "tools_triggered": "search_book",
-              "expected_behavior": "Returns the matching passages with their page numbers, from chapter I."
-            },
-            {
-              "description": "Turn the reader to another page. The demo reader's page in the browser (/demo/<id>) shows the new page.",
-              "prompt": "Go to page 5 on my reader.",
-              "tools_triggered": "goto_page",
-              "expected_behavior": "Turns the reader to page 5 and confirms it; get_reading_context afterwards reports page 5."
+              "expected_behavior": "Reads chapter I from its start up to the current page and gives a short summary plus 6 to 8 open questions, each tied to a quote and page number, with nothing past the current page."
             },
             {
               "description": "Highlight a passage and add a note.",
