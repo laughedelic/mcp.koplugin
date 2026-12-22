@@ -730,7 +730,7 @@ function MCPRelay:httpRequestAsync(request_url, method, body, callback, extra_he
 
             -- Check if socket is writable (connected)
             local _, writable, err = socket.select(nil, { state.sock }, 0)
-            if err then
+            if err and err ~= "timeout" then
                 on_error("Select error: " .. tostring(err))
                 return
             end
